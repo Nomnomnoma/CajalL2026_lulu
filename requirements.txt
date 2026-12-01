@@ -1,0 +1,8 @@
+numpy
+opencv-python
+pandas
+pyarrow
+matplotlib
+scipy
+PyQt6
+imageio-ffmpeg

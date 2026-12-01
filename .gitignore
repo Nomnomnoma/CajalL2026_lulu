@@ -1,0 +1,10 @@
+# Python environment (each person creates their own, see README)
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data and results stay out of git (videos are many GB)
+*.avi
+*.mp4
+analysis/
