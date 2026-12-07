@@ -1,0 +1,12 @@
+﻿species;recording;roi;start;end;note
+millipede;threshold;;2026-11-25 21:56;2026-11-25 22:27;iule_1 escaped and crawled over the boxes: all animals invalid
+millipede;threshold;animal1;2026-11-25 21:56;2026-11-26 09:55;"iule_1 out of its box; put back ~09:53"
+millipede;threshold;;2026-11-26 09:52;2026-11-26 09:56;iule_1 put back: handling disturbs all boxes
+millipede;threshold;;2026-11-25 09:45;2026-11-25 10:18;disturbance in all boxes (changed_px > 10000): all animals invalid
+millipede;threshold;;2026-11-27 13:00;2026-11-27 13:10;disturbance in all boxes (changed_px > 10000): all animals invalid
+cockroach;baseline;;2026-11-13 13:14;2026-11-13 13:45;start of recording: high in all boxes (probably setup or handling)
+millipede;baseline;animal1;2026-11-16 01:01;2026-11-16 11:09;"iule_3 out of its box; put back ~11:09"
+millipede;baseline;animal4;2026-11-16 06:23;2026-11-16 11:09;"iule_1 out of its box; put back ~11:09"
+millipede;baseline;;2026-11-16 11:02;2026-11-16 11:06;animals put back: handling disturbs all boxes (changed_px > 10000)
+millipede;baseline;animal3;2026-11-16 06:25;2026-11-16 06:27;escaped iule_1 briefly in the box of iule_2
+millipede;baseline;;2026-11-17 14:59;2026-11-17 15:18;end of recording: setup taken down and camera moved (all boxes)

@@ -4,5 +4,6 @@ pandas
 pyarrow
 matplotlib
 scipy
+statsmodels
 PyQt6
 imageio-ffmpeg

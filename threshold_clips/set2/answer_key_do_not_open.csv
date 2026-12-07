@@ -1,0 +1,17 @@
+clip,px,s0,n,rec,a,ph,kind,kept,seconds,live,stored,frames,want
+01.mp4,148.0,4299,14,Iule Baseline_2026-11-17_00-51-11-033_Top,animal3,dark,border_kept,0.86,7.0,153.0,154.0,255,255
+02.mp4,0.0,2755,20,Iule Baseline_2026-11-15_00-51-10-978_Top,animal4,dark,still,0.0,10.0,0.0,0.0,300,300
+03.mp4,1136.0,2312,20,Iule Baseline_2026-11-14_00-51-10-956_Top,animal4,dark,long_bout,1.0,10.0,853.0,900.0,300,300
+04.mp4,490.5,2558,20,Iule Baseline_2026-11-17_00-51-11-033_Top,animal3,dark,long_bout,1.0,10.0,558.0,554.0,300,300
+05.mp4,73.0,6780,7,Iule Baseline_2026-11-17_12-51-11-046_Top,animal4,light,border_rejected,0.0,3.5,74.5,73.0,202,202
+06.mp4,1146.0,7504,20,Iule Baseline_2026-11-14_12-51-10-938_Top,animal2,light,long_bout,1.0,10.0,1727.5,1729.0,300,300
+07.mp4,6.5,1717,20,Iule Baseline_2026-11-13_12-51-11-176_Top,animal3,light,rejected_active,0.0,10.0,9.5,6.5,300,300
+08.mp4,99.5,3282,10,Iule Baseline_2026-11-15_12-51-10-989_Top,animal2,light,border_rejected,0.0,5.0,101.0,101.0,225,225
+09.mp4,88.0,4405,20,Iule Baseline_2026-11-17_12-51-11-046_Top,animal4,light,rejected_active,0.0,10.0,84.5,88.0,300,300
+10.mp4,145.5,8397,10,Iule Baseline_2026-11-17_00-51-11-033_Top,animal2,dark,border_kept,1.0,5.0,147.0,146.0,225,225
+11.mp4,143.0,5722,11,Iule Baseline_2026-11-13_12-51-11-176_Top,animal4,light,border_kept,1.0,5.5,141.5,143.0,232,232
+12.mp4,0.0,6757,20,Iule Baseline_2026-11-16_00-51-10-969_Top,animal1,dark,still,0.0,10.0,0.0,0.0,300,300
+13.mp4,73.5,3796,20,Iule Baseline_2026-11-13_12-51-11-176_Top,animal3,light,border_rejected,0.0,10.0,68.0,73.5,300,300
+14.mp4,149.5,4810,6,Iule Baseline_2026-11-14_00-51-10-956_Top,animal1,dark,border_kept,1.0,3.0,149.0,150.0,195,195
+15.mp4,940.0,5593,20,Iule Baseline_2026-11-13_12-51-11-176_Top,animal1,light,long_bout,1.0,10.0,1293.5,1311.0,300,300
+16.mp4,121.0,6690,7,Iule Baseline_2026-11-14_12-51-10-938_Top,animal4,light,border_rejected,0.0,3.5,121.5,121.0,202,202

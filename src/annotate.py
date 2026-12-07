@@ -3,11 +3,19 @@
     python annotate.py                          # mark the polygons by hand on every video (fast, default)
     python annotate.py --scan                   # automatic mode below: asks only where the camera moved
     python annotate.py --animals A1 A2 A3 A4    # names, clicked in this order (default: animal1, animal2...)
+    python annotate.py --floor                  # (re)mark the floor width, also for videos already annotated
+    python annotate.py --floor-only             # only measure the floor width of the first video, save nothing
     python annotate.py --redo                   # ignore saved ROIs and annotate everything again
+    python annotate.py --rec millipede detailed_1 --view bottom   # another recording / the bottom camera (rois_bottom.json)
+    python annotate.py --rec cockroach cajal_4             # any recording of sessions.csv: <recording>_<animal>
 
 Default (manual): each video's first frame is shown once and you mark one polygon per animal.
 Press A to keep the previous video's polygons (grey) when the camera has not moved.
 Videos already in rois.json are skipped unless --redo.
+
+Floor width (sets the scale, the reference is the width marked in the baseline of the species): click the left and the right edge of one box
+FLOOR (not the top rim). Asked on the first new video, then reused for the next ones; S = no scaling.
+Run with --floor when the camera distance or zoom changed between videos (ENTER = keep the previous width).
 
 With --scan:
 1. Each video is scanned for camera moves (camera.py, ~5 min per 12 h video, cached).
@@ -22,7 +30,7 @@ With --scan:
    The previous polygons are drawn in grey as a guide.
 3. Segments with the same view as the previous one reuse its polygons automatically.
 
-Saved to analysis/rois.json:
+Saved to analysis/rois.json (bottom view: rois_bottom.json):
   {video: [{"start_s": .., "end_s": .., "rois": {name: [[x, y], ...]}}, ...]}   (960x540 px)
 """
 import argparse
@@ -34,15 +42,13 @@ import pandas as pd
 
 import camera
 import config as C
-from video_io import iter_frames, videos
-
-SCAN_DIR = C.OUT_DIR / "camera_scan"
-
+from video_io import duration, iter_frames, videos
 
 def scan_cached(video):
     """Camera-move times (s) and video length (s), cached as csv."""
-    SCAN_DIR.mkdir(parents=True, exist_ok=True)
-    f = SCAN_DIR / f"{video.stem}.csv"
+    scan_dir = C.OUT_DIR / "camera_scan"
+    scan_dir.mkdir(parents=True, exist_ok=True)
+    f = scan_dir / f"{video.stem}.csv"
     if f.exists():
         d = pd.read_csv(f)
     else:
@@ -52,14 +58,6 @@ def scan_cached(video):
         d["move"] = d["t_s"].isin(moves)
         d.to_csv(f, index=False)
     return d.loc[d["move"], "t_s"].tolist(), float(d["t_s"].max() + camera.SCAN_EVERY_S)
-
-
-def duration(video):
-    """Video length (s) from the AVI header; instant, no decoding."""
-    c = cv2.VideoCapture(str(video))
-    n, fps = c.get(cv2.CAP_PROP_FRAME_COUNT), c.get(cv2.CAP_PROP_FPS)
-    c.release()
-    return float(n / fps) if n > 0 and fps > 0 else float("nan")
 
 
 def frame_at(video, t_s):
@@ -110,6 +108,44 @@ def click_polygons(img, names, guide=None, title=""):
     return rois
 
 
+def click_floor(img, prev=None, title=""):
+    """Width (px, 960-px frame) between two clicks on the floor's left and right edges. None if skipped."""
+    pts, win = [], "floor width: click LEFT and RIGHT edge of one box floor | R-click undo | ENTER done | S skip | ESC quit"
+
+    def on_mouse(ev, x, y, *_):
+        if ev == cv2.EVENT_LBUTTONDOWN and len(pts) < 2:
+            pts.append([x, y])
+        elif ev == cv2.EVENT_RBUTTONDOWN and pts:
+            pts.pop()
+
+    cv2.namedWindow(win, cv2.WINDOW_NORMAL)
+    cv2.resizeWindow(win, img.shape[1] * 3 // 2, img.shape[0] * 3 // 2)
+    cv2.setMouseCallback(win, on_mouse)
+    try:
+        while True:
+            v = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+            for p in pts:
+                cv2.circle(v, tuple(p), 3, (0, 0, 255), -1)
+            width = float(np.hypot(*np.subtract(pts[1], pts[0]))) if len(pts) == 2 else 0.0
+            if width:
+                cv2.line(v, tuple(pts[0]), tuple(pts[1]), (0, 0, 255), 1)
+            txt = f"{title}  floor width: " + (f"{width:.0f} px" if width else "click 2 points")
+            cv2.putText(v, txt + (f"  (ENTER = keep {prev:.0f})" if prev else ""), (8, 18),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 1)
+            cv2.imshow(win, v)
+            k = cv2.waitKey(20) & 0xFF
+            if k == 27:
+                raise SystemExit("aborted; videos finished so far stay saved")
+            if k in (ord("s"), ord("S")):
+                return None
+            if k in (10, 13) and width >= 10:
+                return round(width, 1)
+            if k in (10, 13) and not pts and prev:
+                return prev
+    finally:
+        cv2.destroyAllWindows()
+
+
 def overlay(img, rois, path):
     v = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
     for n, p in rois.items():
@@ -119,16 +155,30 @@ def overlay(img, rois, path):
     cv2.imwrite(str(path), v)
 
 
-def main():
+def main(argv=None):
+    """argv: list of options, e.g. main(["--floor"]); None = the command line."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--animals", nargs="+")
     ap.add_argument("--redo", action="store_true")
     ap.add_argument("--scan", action="store_true", help="detect camera moves automatically (slow)")
-    a = ap.parse_args()
+    ap.add_argument("--floor", action="store_true", help="(re)mark the floor width on every video")
+    ap.add_argument("--floor-only", action="store_true", help="print the floor width of the first video and stop")
+    ap.add_argument("--rec", nargs=2, metavar=("SPECIES", "RECORDING"), help="e.g. millipede detailed_1 (default: config.py)")
+    ap.add_argument("--view", choices=["top", "bottom"], help="default: config.py VIEW")
+    a = ap.parse_args(argv)
+    C.use(*(a.rec or (None, None)), a.view)
+    print(f"{C.SPECIES} {C.RECORDING_KEY}, {C.VIEW} view: {len(videos())} videos in {C.DATA_DIR}; ROIs -> {C.ROI_FILE.name}")
+    if a.floor_only:
+        v = videos()[0]
+        width = click_floor(frame_at(v, 0), title=v.stem[:30])
+        print(f"{v.name}: floor width = {width} px (not saved; baseline reference: {C.ref_floor_px()} px)")
+        return
+    if a.scan and a.floor:
+        ap.error("--floor works in manual mode only (without --scan)")
     C.OUT_DIR.mkdir(parents=True, exist_ok=True)
     saved = {} if a.redo or not C.ROI_FILE.exists() else json.loads(C.ROI_FILE.read_text())
     if not a.scan:
-        manual(saved, a.animals)
+        manual(saved, a.animals, a.floor)
         return
     prev_rois, prev_edges = None, None
     for v in videos():
@@ -158,20 +208,29 @@ def main():
     print(f"saved -> {C.ROI_FILE}; overlays rois_*.png in {C.OUT_DIR}")
 
 
-def manual(saved, animals):
+def manual(saved, animals, ask_floor=False):
     """One segment per video (whole video), polygons marked by hand on its first frame."""
     vids = videos()
-    prev_rois = None
+    prev_rois, floor, asked = None, None, False
     for j, v in enumerate(vids, 1):
         if saved.get(v.name):
             prev_rois = saved[v.name][-1]["rois"] or prev_rois
+            floor = saved[v.name][-1].get("floor_width") or floor
+            if ask_floor:
+                print(f"[{j}/{len(vids)}] {v.name}: mark the floor width")
+                floor = click_floor(frame_at(v, 0), floor, f"[{j}/{len(vids)}]")
+                for g in saved[v.name]:
+                    g["floor_width"] = floor
+                C.ROI_FILE.write_text(json.dumps(saved, indent=1))
             print(f"[{j}/{len(vids)}] {v.name}: already annotated, skipped")
             continue
         img = frame_at(v, 0)
         names = animals or (list(prev_rois) if prev_rois else [f"animal{i + 1}" for i in range(4)])
         print(f"[{j}/{len(vids)}] {v.name}: please annotate {names} (A = keep previous polygons)")
+        if ask_floor or (floor is None and not asked):
+            floor, asked = click_floor(img, floor, f"[{j}/{len(vids)}]"), True
         rois = click_polygons(img, names, guide=prev_rois, title=f"[{j}/{len(vids)}] {v.stem[:30]}")
-        saved[v.name] = [{"start_s": 0.0, "end_s": duration(v), "rois": rois}]
+        saved[v.name] = [{"start_s": 0.0, "end_s": duration(v), "rois": rois, "floor_width": floor}]
         overlay(img, rois, C.OUT_DIR / f"rois_{v.stem}_seg0.png")
         C.ROI_FILE.write_text(json.dumps(saved, indent=1))   # save after each video
         prev_rois = rois
@@ -179,4 +238,4 @@ def manual(saved, animals):
 
 
 if __name__ == "__main__":
-    main()
+    main()                  # or main(["--floor"]): only mark the floor width of videos that already have polygons

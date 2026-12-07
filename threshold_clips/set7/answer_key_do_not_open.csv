@@ -1,0 +1,151 @@
+clip,recording,animal,phase,kind,video,segment,roi,s0,n,stored,peak,time,live
+01.mp4,baseline,iule_1,light,m325+,Iule Baseline_2026-11-16_00-51-10-969_Top,0,animal4,84349,14,1645.5,2571.0,2026-11-16 12:33:47.707,1635.5
+02.mp4,baseline,iule_1,dark,still100+,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal4,20676,14,44.0,106.0,2026-11-15 03:43:25.283,44.0
+03.mp4,threshold,iule_2,dark,still60-100,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal2,42434,14,40.0,83.0,2026-11-27 00:38:37.971,41.0
+04.mp4,baseline,iule_3,dark,still60-100,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal1,77895,14,9.5,64.0,2026-11-14 23:40:02.104,11.0
+05.mp4,threshold,iule_2,dark,m100-150,Iule arousal threshold_2026-11-24_18-45-09-569_Top,0,animal2,26338,6,106.0,135.0,2026-11-24 22:24:33.656,107.0
+06.mp4,baseline,iule_4,dark,still60-100,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal2,10414,14,29.5,65.0,2026-11-15 02:17:56.549,28.5
+07.mp4,threshold,iule_1,light,still60-100,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal1,69104,14,28.0,76.0,2026-11-25 16:20:47.158,29.0
+08.mp4,baseline,iule_3,light,still100+,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal1,15414,14,4.0,172.0,2026-11-13 14:59:35.693,4.5
+09.mp4,baseline,iule_1,light,still30-60,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal4,16240,14,14.0,50.0,2026-11-13 15:06:28.503,14.0
+10.mp4,baseline,iule_4,dark,still60-100,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal2,83146,14,39.5,62.0,2026-11-14 00:23:46.703,38.0
+11.mp4,threshold,iule_2,light,still100+,Iule arousal threshold_2026-11-26_06-45-09-399_Top,0,animal2,40292,14,13.0,101.0,2026-11-26 12:20:47.400,13.0
+12.mp4,baseline,iule_2,light,still100+,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal3,48118,14,0.0,167.0,2026-11-13 19:32:00.454,0.0
+13.mp4,baseline,iule_4,light,still30-60,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal2,38555,14,11.5,33.0,2026-11-14 18:12:20.813,10.5
+14.mp4,baseline,iule_3,light,m100-150,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal1,76542,9,127.0,138.0,2026-11-17 11:28:45.949,125.0
+15.mp4,threshold,iule_5,dark,still30-60,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal3,13146,14,0.5,32.0,2026-11-25 20:34:40.357,3.0
+16.mp4,baseline,iule_1,light,still100+,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal4,41733,14,0.0,147.0,2026-11-14 18:38:49.116,0.0
+17.mp4,threshold,iule_1,light,m100-150,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal1,65266,9,129.0,138.0,2026-11-25 15:48:48.996,125.0
+18.mp4,baseline,iule_4,dark,m200-250,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal2,33819,7,158.0,247.0,2026-11-14 05:32:53.890,165.0
+19.mp4,threshold,iule_1,dark,still60-100,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal1,44562,14,7.5,66.0,2026-11-27 00:56:21.507,6.5
+20.mp4,threshold,iule_2,light,still60-100,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal2,4494,14,0.0,73.0,2026-11-25 07:22:36.387,0.0
+21.mp4,baseline,iule_4,dark,still100+,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal2,63177,14,0.5,119.0,2026-11-16 21:37:26.543,0.5
+22.mp4,baseline,iule_4,light,m150-200,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal2,56638,7,174.0,191.0,2026-11-17 08:42:58.360,178.0
+23.mp4,baseline,iule_1,light,still60-100,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal4,52904,14,24.0,87.0,2026-11-15 08:11:52.138,24.0
+24.mp4,baseline,iule_1,light,m100-150,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal4,8831,7,119.0,147.0,2026-11-16 14:04:45.576,121.0
+25.mp4,baseline,iule_3,dark,m150-200,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal1,19716,7,115.0,182.0,2026-11-17 03:35:25.542,114.0
+26.mp4,threshold,iule_5,dark,m200-250,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal3,83506,6,125.5,201.0,2026-11-26 06:20:44.841,124.0
+27.mp4,baseline,iule_1,light,still100+,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal4,21723,14,28.5,168.0,2026-11-16 15:52:08.727,27.0
+28.mp4,threshold,iule_5,light,still100+,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal3,56854,14,63.5,127.0,2026-11-28 14:38:44.829,61.5
+29.mp4,baseline,iule_3,dark,m100-150,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal1,75731,9,108.0,122.0,2026-11-16 23:22:00.760,110.0
+30.mp4,baseline,iule_2,light,m250-325,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal3,52675,16,205.5,303.0,2026-11-15 08:09:57.729,206.0
+31.mp4,baseline,iule_3,light,m150-200,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal1,47792,8,130.0,150.0,2026-11-16 19:29:17.411,130.5
+32.mp4,baseline,iule_2,dark,still100+,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal3,20410,14,55.0,130.0,2026-11-15 03:41:12.347,54.0
+33.mp4,threshold,iule_2,dark,still30-60,Iule arousal threshold_2026-11-28_18-45-09-534_Top,0,animal2,62594,14,25.5,48.0,2026-11-29 03:26:33.636,24.0
+34.mp4,threshold,iule_2,dark,m200-250,Iule arousal threshold_2026-11-28_18-45-09-534_Top,0,animal2,5804,8,185.0,246.0,2026-11-28 19:33:31.166,186.0
+35.mp4,threshold,iule_5,dark,still100+,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal3,66430,14,68.5,101.0,2026-11-26 03:58:30.607,67.0
+36.mp4,baseline,iule_4,light,still60-100,Iule Baseline_2026-11-16_00-51-10-969_Top,0,animal2,84178,14,47.0,92.0,2026-11-16 12:32:22.205,47.0
+37.mp4,baseline,iule_1,light,still60-100,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal4,28000,14,43.5,79.0,2026-11-13 16:44:25.908,44.0
+38.mp4,baseline,iule_1,dark,still<30,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal4,77109,14,2.0,17.0,2026-11-15 23:33:29.332,2.0
+39.mp4,threshold,iule_5,dark,still30-60,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal3,61936,14,18.0,35.0,2026-11-26 03:21:04.593,19.5
+40.mp4,baseline,iule_1,dark,m100-150,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal4,81876,6,122.0,139.0,2026-11-14 00:13:11.985,123.0
+41.mp4,threshold,iule_1,light,m150-200,Iule arousal threshold_2026-11-29_06-45-09-574_Top,0,animal1,15966,11,126.0,180.0,2026-11-29 08:58:09.953,124.0
+42.mp4,baseline,iule_3,light,still100+,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal1,29955,14,68.5,170.0,2026-11-16 17:00:42.897,68.0
+43.mp4,threshold,iule_1,light,m200-250,Iule arousal threshold_2026-11-29_06-45-09-574_Top,0,animal1,12262,9,140.0,231.0,2026-11-29 08:27:18.777,138.0
+44.mp4,baseline,iule_1,dark,m100-150,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal4,58342,7,111.0,127.0,2026-11-15 20:57:09.954,110.0
+45.mp4,threshold,iule_5,dark,still100+,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal3,85106,14,40.0,102.0,2026-11-27 06:34:04.552,39.5
+46.mp4,baseline,iule_1,light,still60-100,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal4,48309,14,17.0,78.0,2026-11-16 19:33:35.831,16.5
+47.mp4,threshold,iule_2,light,still60-100,Iule arousal threshold_2026-11-29_06-45-09-574_Top,0,animal2,28588,14,38.5,68.0,2026-11-29 10:43:18.173,40.5
+48.mp4,baseline,iule_3,light,still60-100,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal1,27398,14,19.5,68.0,2026-11-13 16:39:25.036,20.0
+49.mp4,baseline,iule_1,light,m100-150,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal4,79832,11,115.0,141.0,2026-11-15 11:56:10.173,119.0
+50.mp4,baseline,iule_1,dark,still30-60,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal4,35768,14,17.0,44.0,2026-11-15 05:49:07.934,17.0
+51.mp4,baseline,iule_2,light,still<30,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal3,48603,14,0.0,12.0,2026-11-16 19:36:02.765,0.0
+52.mp4,baseline,iule_3,dark,still60-100,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal1,56893,14,30.5,87.0,2026-11-15 20:45:05.820,30.0
+53.mp4,baseline,iule_3,dark,m100-150,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal1,80690,6,121.0,130.0,2026-11-14 00:03:19.247,122.0
+54.mp4,threshold,iule_2,light,still30-60,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal2,10584,14,0.0,35.0,2026-11-25 08:13:20.045,0.0
+55.mp4,threshold,iule_5,dark,m100-150,Iule arousal threshold_2026-11-28_18-45-09-534_Top,0,animal3,49175,12,110.0,130.0,2026-11-29 01:34:47.132,109.5
+56.mp4,baseline,iule_1,dark,still100+,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal4,73455,14,33.0,101.0,2026-11-15 23:03:03.141,32.0
+57.mp4,baseline,iule_2,light,still60-100,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal3,46507,14,25.5,63.0,2026-11-14 19:18:35.065,23.5
+58.mp4,threshold,iule_2,dark,still60-100,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal2,54376,14,16.0,63.0,2026-11-27 02:18:06.328,15.5
+59.mp4,baseline,iule_1,light,still30-60,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal4,84518,14,27.5,58.0,2026-11-14 12:35:12.129,27.0
+60.mp4,baseline,iule_3,light,still<30,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal1,34145,14,0.0,0.0,2026-11-14 17:35:36.790,0.0
+61.mp4,baseline,iule_1,dark,still60-100,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal4,32746,14,42.0,78.0,2026-11-14 05:23:57.594,44.5
+62.mp4,baseline,iule_4,light,still100+,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal2,45719,14,1.0,208.0,2026-11-16 19:12:01.410,1.0
+63.mp4,baseline,iule_4,dark,m100-150,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal2,70784,6,123.0,146.0,2026-11-15 22:40:48.199,122.0
+64.mp4,baseline,iule_4,dark,still100+,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal2,51156,14,66.0,158.0,2026-11-14 07:57:18.511,68.0
+65.mp4,threshold,iule_5,light,still60-100,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal3,33782,14,44.0,72.0,2026-11-25 11:26:33.933,43.5
+66.mp4,threshold,iule_5,light,still30-60,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal3,14490,14,13.5,37.0,2026-11-28 08:45:52.178,14.0
+67.mp4,baseline,iule_1,light,m150-200,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal4,44969,9,119.0,157.0,2026-11-15 19:05:46.444,119.0
+68.mp4,baseline,iule_1,dark,still30-60,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal4,85637,14,1.5,48.0,2026-11-15 00:44:31.389,3.0
+69.mp4,baseline,iule_2,light,still30-60,Iule Baseline_2026-11-16_00-51-10-969_Top,0,animal3,53098,14,5.5,33.0,2026-11-16 08:13:29.091,6.0
+70.mp4,baseline,iule_2,dark,m200-250,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal3,81674,12,160.0,243.0,2026-11-15 00:11:30.738,160.0
+71.mp4,threshold,iule_5,dark,m100-150,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal3,55604,6,104.0,148.0,2026-11-26 02:28:19.989,102.5
+72.mp4,baseline,iule_4,dark,still30-60,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal2,47222,14,0.0,36.0,2026-11-14 07:24:32.382,0.0
+73.mp4,threshold,iule_5,light,m100-150,Iule arousal threshold_2026-11-26_06-45-09-399_Top,0,animal3,61560,6,117.5,138.0,2026-11-26 15:17:56.706,122.0
+74.mp4,baseline,iule_2,light,still60-100,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal3,81212,14,1.0,61.0,2026-11-15 12:07:39.868,1.0
+75.mp4,baseline,iule_4,light,still60-100,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal2,46939,14,21.5,61.0,2026-11-15 19:22:11.016,20.5
+76.mp4,threshold,iule_2,light,m325+,Iule arousal threshold_2026-11-27_06-45-09-437_Top,0,animal2,55292,14,1904.5,2860.0,2026-11-27 14:25:44.117,1904.5
+77.mp4,threshold,iule_1,dark,still100+,Iule arousal threshold_2026-11-27_18-45-09-452_Top,0,animal1,43652,14,86.5,317.0,2026-11-28 00:48:46.700,87.5
+78.mp4,baseline,iule_3,light,still30-60,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal1,74942,14,12.0,58.0,2026-11-14 11:15:26.250,12.5
+79.mp4,baseline,iule_2,dark,still60-100,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal3,78061,14,37.0,65.0,2026-11-15 23:41:25.140,36.5
+80.mp4,threshold,iule_1,light,still<30,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal1,57316,14,0.0,7.0,2026-11-28 14:42:35.734,0.0
+81.mp4,baseline,iule_3,dark,m325+,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal1,46818,14,373.0,540.0,2026-11-14 07:21:10.478,375.5
+82.mp4,threshold,iule_5,light,m100-150,Iule arousal threshold_2026-11-27_06-45-09-437_Top,0,animal3,43925,9,111.0,126.0,2026-11-27 12:51:03.164,111.0
+83.mp4,threshold,iule_5,dark,still60-100,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal3,71848,14,6.0,74.0,2026-11-26 04:43:38.413,8.5
+84.mp4,baseline,iule_3,light,still30-60,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal1,42433,14,23.0,45.0,2026-11-14 18:44:38.961,24.0
+85.mp4,threshold,iule_5,light,still30-60,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal3,59346,14,6.0,30.0,2026-11-25 14:59:30.301,6.0
+86.mp4,baseline,iule_3,dark,still100+,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal1,30744,14,30.0,166.0,2026-11-14 05:07:17.030,30.0
+87.mp4,baseline,iule_3,light,m100-150,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal1,47409,9,124.0,145.0,2026-11-13 19:26:06.145,123.0
+88.mp4,threshold,iule_2,light,still30-60,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal2,15260,14,0.0,32.0,2026-11-28 08:52:17.007,0.0
+89.mp4,baseline,iule_4,light,m200-250,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal2,230,17,143.0,223.0,2026-11-14 12:53:06.775,144.0
+90.mp4,threshold,iule_2,dark,m100-150,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal2,9382,6,114.0,140.0,2026-11-26 20:03:19.260,112.0
+91.mp4,threshold,iule_1,light,still100+,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal1,59878,14,93.5,255.0,2026-11-25 15:03:56.184,98.5
+92.mp4,threshold,iule_1,dark,still30-60,Iule arousal threshold_2026-11-27_18-45-09-452_Top,0,animal1,50372,14,2.5,36.0,2026-11-28 01:44:45.222,2.5
+93.mp4,threshold,iule_2,light,still100+,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal2,3822,14,54.0,104.0,2026-11-28 07:17:00.531,53.0
+94.mp4,threshold,iule_5,light,still<30,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal3,50106,14,0.0,0.0,2026-11-28 13:42:32.323,0.0
+95.mp4,threshold,iule_1,dark,m150-200,Iule arousal threshold_2026-11-28_18-45-09-534_Top,0,animal1,47807,7,132.0,190.0,2026-11-29 01:23:23.434,132.0
+96.mp4,baseline,iule_4,light,m100-150,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal2,81146,7,109.0,146.0,2026-11-15 12:07:06.888,108.0
+97.mp4,threshold,iule_1,light,still60-100,Iule arousal threshold_2026-11-27_06-45-09-437_Top,0,animal1,18186,14,36.0,98.0,2026-11-27 09:16:39.308,34.5
+98.mp4,baseline,iule_2,dark,still30-60,Iule Baseline_2026-11-14_00-51-10-956_Top,0,animal3,50582,14,29.0,46.0,2026-11-14 07:52:31.638,29.5
+99.mp4,threshold,iule_1,light,m250-325,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal1,20534,15,151.0,285.0,2026-11-25 09:36:12.857,147.0
+100.mp4,threshold,iule_1,dark,still100+,Iule arousal threshold_2026-11-27_18-45-09-452_Top,0,animal1,31122,14,70.0,226.0,2026-11-27 23:04:24.466,69.0
+101.mp4,baseline,iule_4,dark,m325+,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal2,43373,14,329.0,601.0,2026-11-17 06:52:28.834,330.0
+102.mp4,threshold,iule_5,light,m200-250,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal3,40120,17,134.0,241.0,2026-11-25 12:19:21.537,133.0
+103.mp4,threshold,iule_5,light,still100+,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal3,6258,14,88.5,200.0,2026-11-25 07:37:17.997,90.5
+104.mp4,threshold,iule_1,dark,still30-60,Iule arousal threshold_2026-11-27_18-45-09-452_Top,0,animal1,54600,14,1.0,36.0,2026-11-28 02:19:58.283,0.0
+105.mp4,baseline,iule_3,dark,still30-60,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal1,66215,14,4.0,59.0,2026-11-16 22:02:44.869,4.0
+106.mp4,baseline,iule_4,dark,m150-200,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal2,33836,6,127.0,157.0,2026-11-15 05:33:02.362,129.0
+107.mp4,threshold,iule_1,dark,still<30,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal1,85288,14,2.0,14.0,2026-11-27 06:35:35.507,2.0
+108.mp4,baseline,iule_3,light,still60-100,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal1,85185,14,20.5,63.0,2026-11-17 12:40:45.573,18.5
+109.mp4,baseline,iule_4,light,still100+,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal2,50423,14,37.0,159.0,2026-11-16 19:51:12.368,36.0
+110.mp4,baseline,iule_1,dark,m250-325,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal4,69520,7,212.0,305.0,2026-11-15 22:30:16.473,209.0
+111.mp4,baseline,iule_4,light,m325+,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal2,34356,14,3198.5,4798.0,2026-11-14 17:37:22.214,3205.5
+112.mp4,baseline,iule_2,dark,still100+,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal3,76057,14,23.5,126.0,2026-11-16 23:24:43.682,22.0
+113.mp4,baseline,iule_2,dark,still100+,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal3,85707,14,55.0,121.0,2026-11-15 00:45:06.374,54.0
+114.mp4,threshold,iule_5,dark,still<30,Iule arousal threshold_2026-11-28_18-45-09-534_Top,0,animal3,81956,14,0.0,0.0,2026-11-29 06:07:50.362,0.0
+115.mp4,baseline,iule_3,light,m250-325,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal1,47130,14,161.0,298.0,2026-11-14 19:23:46.387,162.5
+116.mp4,baseline,iule_3,dark,still<30,Iule Baseline_2026-11-15_00-51-10-978_Top,0,animal1,8426,14,0.0,1.0,2026-11-15 02:01:22.990,0.0
+117.mp4,baseline,iule_2,dark,still60-100,Iule Baseline_2026-11-16_00-51-10-969_Top,0,animal3,38244,14,29.5,74.0,2026-11-16 06:09:45.384,30.0
+118.mp4,baseline,iule_3,dark,still100+,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal1,70560,14,61.0,117.0,2026-11-13 22:38:56.489,62.5
+119.mp4,threshold,iule_1,light,still100+,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal1,51338,14,39.0,160.0,2026-11-28 13:52:48.052,37.5
+120.mp4,threshold,iule_5,dark,m150-200,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal3,65251,8,136.0,178.0,2026-11-27 03:48:41.475,135.5
+121.mp4,baseline,iule_2,light,still30-60,Iule Baseline_2026-11-16_00-51-10-969_Top,0,animal3,84360,14,10.5,35.0,2026-11-16 12:33:53.170,10.0
+122.mp4,baseline,iule_4,dark,still60-100,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal2,85367,14,34.0,96.0,2026-11-17 00:42:16.620,34.5
+123.mp4,baseline,iule_1,dark,still60-100,Iule Baseline_2026-11-13_12-51-11-176_Top,0,animal4,58422,14,13.5,63.0,2026-11-13 20:57:50.180,13.5
+124.mp4,baseline,iule_2,light,m150-200,Iule Baseline_2026-11-16_00-51-10-969_Top,0,animal3,71911,6,124.0,163.0,2026-11-16 10:50:11.457,122.5
+125.mp4,baseline,iule_2,dark,m100-150,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal3,73670,6,112.0,122.0,2026-11-15 23:04:50.554,113.5
+126.mp4,threshold,iule_2,light,still60-100,Iule arousal threshold_2026-11-27_06-45-09-437_Top,0,animal2,47026,14,0.5,76.0,2026-11-27 13:16:52.940,0.5
+127.mp4,baseline,iule_2,light,m200-250,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal3,85825,10,156.0,201.0,2026-11-17 12:46:05.432,158.0
+128.mp4,baseline,iule_2,dark,still30-60,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal3,61777,14,1.5,33.0,2026-11-16 21:25:46.852,2.0
+129.mp4,threshold,iule_1,dark,still60-100,Iule arousal threshold_2026-11-27_18-45-09-452_Top,0,animal1,39480,14,7.5,94.0,2026-11-28 00:14:01.627,7.0
+130.mp4,threshold,iule_1,light,still60-100,Iule arousal threshold_2026-11-29_06-45-09-574_Top,0,animal1,26040,14,8.5,79.0,2026-11-29 10:22:04.736,8.5
+131.mp4,threshold,iule_5,dark,still60-100,Iule arousal threshold_2026-11-28_18-45-09-534_Top,0,animal3,64036,14,30.5,90.0,2026-11-29 03:38:34.312,31.5
+132.mp4,baseline,iule_4,light,still30-60,Iule Baseline_2026-11-16_12-51-11-121_Top,0,animal2,31411,14,0.0,30.0,2026-11-16 17:12:50.575,0.0
+133.mp4,threshold,iule_2,dark,still<30,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal2,61880,14,3.5,10.0,2026-11-26 03:20:36.605,3.5
+134.mp4,baseline,iule_3,dark,still60-100,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal1,83453,14,6.0,81.0,2026-11-15 00:26:19.879,6.0
+135.mp4,threshold,iule_2,dark,still100+,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal2,13048,14,25.0,135.0,2026-11-26 20:33:51.446,25.0
+136.mp4,baseline,iule_4,light,still<30,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal2,45387,14,0.0,0.0,2026-11-14 19:09:15.307,0.0
+137.mp4,threshold,iule_1,dark,m200-250,Iule arousal threshold_2026-11-28_18-45-09-534_Top,0,animal1,84594,13,151.0,222.0,2026-11-29 06:29:48.779,148.0
+138.mp4,threshold,iule_2,dark,m150-200,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal2,21481,7,113.0,152.0,2026-11-26 21:44:06.120,110.0
+139.mp4,baseline,iule_2,dark,still60-100,Iule Baseline_2026-11-15_12-51-10-989_Top,0,animal3,69129,14,0.5,84.0,2026-11-15 22:27:01.094,0.5
+140.mp4,baseline,iule_1,dark,m200-250,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal4,47359,9,156.0,204.0,2026-11-17 07:25:40.956,159.0
+141.mp4,threshold,iule_5,light,still60-100,Iule arousal threshold_2026-11-28_06-45-09-495_Top,0,animal3,2730,14,15.5,68.0,2026-11-28 07:07:54.772,16.5
+142.mp4,threshold,iule_1,dark,m100-150,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal1,789,7,134.0,136.0,2026-11-25 06:51:44.737,130.0
+143.mp4,threshold,iule_2,dark,still100+,Iule arousal threshold_2026-11-25_18-45-09-372_Top,0,animal2,76286,14,7.5,122.0,2026-11-26 05:20:36.433,8.0
+144.mp4,baseline,iule_2,light,still100+,Iule Baseline_2026-11-16_00-51-10-969_Top,0,animal3,76198,14,12.0,115.0,2026-11-16 11:25:53.979,12.5
+145.mp4,threshold,iule_1,light,still30-60,Iule arousal threshold_2026-11-25_06-45-09-483_Top,0,animal1,31976,14,16.5,40.0,2026-11-25 11:11:31.337,16.5
+146.mp4,baseline,iule_2,dark,m250-325,Iule Baseline_2026-11-17_00-51-11-033_Top,0,animal3,19618,15,181.0,274.0,2026-11-17 03:34:36.563,180.0
+147.mp4,threshold,iule_2,light,still100+,Iule arousal threshold_2026-11-26_18-45-09-440_Top,0,animal2,462,14,54.0,101.0,2026-11-26 18:49:01.222,56.0
+148.mp4,baseline,iule_2,light,m100-150,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal3,40107,6,119.0,129.0,2026-11-14 18:25:16.475,117.0
+149.mp4,threshold,iule_2,dark,still60-100,Iule arousal threshold_2026-11-27_18-45-09-452_Top,0,animal2,58142,14,0.0,72.0,2026-11-28 02:49:28.501,0.0
+150.mp4,baseline,iule_4,dark,still30-60,Iule Baseline_2026-11-14_12-51-10-938_Top,0,animal2,76831,14,22.5,51.0,2026-11-14 23:31:10.339,22.5

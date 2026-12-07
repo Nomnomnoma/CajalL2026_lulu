@@ -1,0 +1,13 @@
+clip,median_px,seconds,animal,phase,recording,start_s,your_label
+01_50px_animal3_light.mp4,54.0,5.5,animal3,light,Iule Baseline_2026-11-13_12-51-11-176_Top,1427.5,
+02_50px_animal4_light.mp4,46.0,4.5,animal4,light,Iule Baseline_2026-11-14_12-51-10-938_Top,2470.0,
+03_100px_animal1_light.mp4,100.0,8.5,animal1,light,Iule Baseline_2026-11-14_12-51-10-938_Top,2113.0,
+04_100px_animal2_light.mp4,103.0,4.0,animal2,light,Iule Baseline_2026-11-15_12-51-10-989_Top,3827.5,
+05_200px_animal4_light.mp4,181.0,4.5,animal4,light,Iule Baseline_2026-11-15_12-51-10-989_Top,3473.0,
+06_200px_animal3_dark.mp4,183.0,4.5,animal3,dark,Iule Baseline_2026-11-17_00-51-11-033_Top,740.0,
+07_300px_animal1_light.mp4,290.0,5.0,animal1,light,Iule Baseline_2026-11-15_12-51-10-989_Top,3501.5,
+08_300px_animal2_dark.mp4,309.0,9.5,animal2,dark,Iule Baseline_2026-11-14_00-51-10-956_Top,1991.0,
+09_400px_animal1_light.mp4,412.0,5.5,animal1,light,Iule Baseline_2026-11-15_12-51-10-989_Top,2017.5,
+10_400px_animal3_dark.mp4,383.0,7.5,animal3,dark,Iule Baseline_2026-11-16_00-51-10-969_Top,1310.0,
+11_800px_animal1_light.mp4,831.0,10.5,animal1,light,Iule Baseline_2026-11-13_12-51-11-176_Top,503.0,
+12_800px_animal4_light.mp4,734.0,9.0,animal4,light,Iule Baseline_2026-11-16_12-51-11-121_Top,2239.5,

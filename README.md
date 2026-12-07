@@ -4,8 +4,21 @@ Measures animal activity in overhead videos from frame-to-frame pixel change ins
 
 - `src/annotate.py`: finds camera moves and asks you to draw the animal polygons (saved to `analysis/rois.json`)
 - `src/measure.py`: computes the pixel change per animal over time
-- `pixel_change.ipynb`: plots and analysis
-- `src/config.py`: settings, **including `DATA_DIR`, the folder that holds the videos. Change it to your own path.**
+- **`results.ipynb`: the results of one species in one place** (`SPECIES` in its first cell): actograms, light / dark summary,
+  day-to-day variability, rhythm (periodograms, autocorrelation, cosinor), statistics (mixed models), raw signal.
+  Millipedes: % of time with head movement (325 px rule) and % curled; cockroaches: `changed_px` only (no movement
+  cutoff decided, they do not curl). Code in `src/actogram.py`, `src/summary.py`, `src/results.py`
+- `pixel_change.ipynb`: plots and analysis of one animal in all its recordings (`SPECIES` and `NUMBER` in its setup cell; independent of `config.py`)
+- `actogram.ipynb`: actograms with every option explained (`actogram(1)`, `actogram_all()`; code in `src/actogram.py`)
+- `src/export.py`: saves one file per animal and recording in `EXPORT_DIR`, outside the video folders; for
+  millipedes also the curl classifier's posture (columns `posture`, `posture_prob`, see `src/posture.py`); for every
+  recording the movement classes `movement_rule` (and `movement_model`, millipede baseline only)
+- `compare_animals.ipynb`: plots of the exported files, across animals and recordings
+- `src/summary.py`: interactive day / night summary of all animals of a species
+- `animals.csv`: which polygon is which real animal (see below)
+- `src/config.py`: settings, **including `ROOT`, the folder that holds all recordings (change it to your own path), and `SPECIES` / `RECORDING` / `ANIMAL` / `VIEW`, which choose the recording.**
+- `sessions.csv`: one row per recording folder: species, recording type (`baseline`, `threshold`, `detailed`, `cajal`, `sd4h`), animal, its folder under `ROOT`, the file patterns of its top / bottom videos (empty = no such camera), its own diff threshold and notes. A new recording folder only needs a row here (and its animals in `animals.csv`). Recordings with an animal are named `<recording>_<animal>` (`detailed_3`, `cajal_4`), e.g. `python annotate.py --rec cockroach cajal_4`.
+- `clock_corrections.csv`: videos whose recorder clock was wrong (e.g. started from a laptop in another timezone): folder, video name (without .avi), `shift_s` added to the file-name time and to every Timers.txt timestamp, note. The raw files stay untouched; after adding a row run `python measure.py --rec <species> <recording> --retime` and export again.
 
 ## Setup (Windows, Python 3.8, 64-bit)
 
@@ -21,6 +34,67 @@ ffmpeg is included through the `imageio-ffmpeg` package, so you don't need to in
 ```powershell
 .\.venv\Scripts\python.exe src\annotate.py
 .\.venv\Scripts\python.exe src\measure.py
+.\.venv\Scripts\python.exe src\export.py
 ```
+
+## Animals
+
+The polygons are named `animal1`, `animal2`... in drawing order, separately in each recording; `animals.csv` gives the
+real animal. Edit the csv, not this table, and rerun `export.py`. It stops if a polygon is not listed or is drawn in
+another box than listed.
+
+| Millipede | Baseline | Detailed view | Threshold |
+|---|---|---|---|
+| iule_1 | bottom-right (animal4) | Iule1 | top-left (animal1) |
+| iule_2 | bottom-left (animal3) | IuleX | - |
+| iule_3 | top-left (animal1) | - | died before |
+| iule_4 | top-right (animal2) | - | top-right (animal2) |
+| iule_5 | - | - | bottom-right (animal3) |
+
+| Cockroach | Baseline | Detailed view |
+|---|---|---|
+| blatte_1 | top-left (animal1) | Blatte1 |
+| blatte_2 | top-right (animal2) | - |
+| blatte_3 | bottom-right (animal4) | Blatte3 |
+| blatte_4 | bottom-left (animal3) | BlatteX |
+
+## Excluded periods
+
+`exclusions.csv` lists periods to ignore (escapes, handling): species, recording, polygon (empty = all animals), start,
+end (real clock time) and a note. They become blank when the results are read (notebook and `export.py`); the measured
+files are not changed. After editing it, restart the kernel and rerun `export.py`.
+
+## Timing
+
+Each recording needs its `<video>_Timers.txt` next to the `.avi`: it holds one timestamp per frame. Every sample gets
+the timestamp of its own frame. Frames after the end of the txt get extrapolated times; without a usable txt, times are
+estimated from the filename and the frame number. Both are flagged in `time_estimated`.
+
+To correct the times of results that were measured before this, without decoding the videos again (overwrites the
+`time` column in place, for the `DATA_DIR` in `config.py`):
+
+```powershell
+.\.venv\Scripts\python.exe src\measure.py --retime
+```
+
+### Reading the output of `measure.py`
+
+`<video>.parquet: 12.01 h in 19.6 min, measured at 960x540; 10 samples with lag off by > 0.25 s, 0 without timestamp`
+
+- `12.01 h`: number of samples / 2 per second, not the real duration. The camera runs at about 15.0066 fps instead of
+  15, so a 12.00 h recording reads about 18 s long. The saved times are not affected.
+- `in 19.6 min`: computation time.
+- `measured at 960x540`: frame size used (smaller if the recording was shrunk to the reference scale).
+- `lag off by > 0.25 s`: each sample is compared with the one `LAG_S` (2 s) earlier; for these samples the timestamps
+  give a gap under 1.75 s or over 2.25 s. The limit is `LAG_TOL_S` in `config.py`. The samples are kept, and the real
+  gap is saved in the `lag_s` column.
+- `without timestamp`: samples whose frame is not in the txt (`time_estimated` = True).
+
+**Why a lag can be off:** the timestamps occasionally pause. If the timing catches up again afterwards, the frames were
+probably stamped late rather than lost, and the real lag is still about 2 s. One late stamp can count twice: as the
+current sample, and as the one being compared against 2 s later. If the timing does not catch up, frames were lost.
+
+**When to worry:** a few samples out of about 86,400 per 12 h are negligible. Hundreds with an off lag suggest lost
+frames; many without timestamp mean the txt is shorter than the video; check any `WARNING` line.
 
 The videos and the `analysis/` results are not part of the repository. Share those separately.

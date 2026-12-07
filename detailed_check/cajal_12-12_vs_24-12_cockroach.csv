@@ -1,0 +1,5 @@
+species,rec,animal,cutoffs,light mean px,light head %,light small %,dark mean px,dark head %,dark small %,light/dark px
+cockroach,cajal_3,blatte_3,12/12,13,1.4,0.1,13,1.9,0.2,1.0
+cockroach,cajal_3,blatte_3,24/12,3,0.4,0.1,13,1.9,0.2,0.2
+cockroach,cajal_4,blatte_4,12/12,11,0.9,0.2,75,9.1,0.3,0.1
+cockroach,cajal_4,blatte_4,24/12,4,0.4,0.0,75,9.1,0.3,0.1
