@@ -12,5 +12,5 @@ cockroach;detailed;3;Cockroach detailed view/Blatte3;*_Top.avi;*_bottom.avi;;;;;
 cockroach;detailed;X;Cockroach detailed view/BlatteX;*_Top.avi;*_bottom.avi;;;;;
 cockroach;cajal;3;Cockroach detailed view/Blatte3_bottom_cajal;;*_Top.avi;12;;;;"close-up bottom 2026-12-01..04; bottom camera (files are named _Top by the recording)"
 cockroach;cajal;4;Cockroach detailed view/Blatte4_bottom_cajal;;*_bottom.avi;12;;;;close-up bottom 2026-12-01..04
-millipede;sd4h;;Millepede SD4h;*_bottom.avi;;;;;curl_claude_project_Iule_sleepdeprivation4hr;"4-h sleep deprivation 2026-12-05..07; overhead camera of the 4 boxes (files are named Iule2 and _bottom by the recording); top-left box empty"
+millipede;sd4h;;Millepede SD4h;*.avi;;;;;curl_claude_project_Iule_sleepdeprivation4hr;"4-h sleep deprivation 2026-12-05..07, continued (same recovery, no second SD) from 2026-12-07 14:32 after a gap of no video 08:28-14:32; one overhead camera of the 4 boxes whatever the file name (Iule2_*_bottom until 07/12 08:28, then Iule1207_*_Top: same camera, slightly moved); top-left box empty"
 cockroach;sd4h;;Cockroach SD4h;*_Top.avi;;;;;;4-h sleep deprivation 2026-12-05..07
