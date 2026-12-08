@@ -26,7 +26,9 @@ were removed; they are kept in git under the tag `pre-cleanup` (`git show pre-cl
   `movement_classes`, `posture`, `head_features`, `pipeline`).
 - **`src/plotting/`**: reads only the exported files. `results.py`, `actogram.py`, `summary.py` (interactive day /
   night summary), `recordings.py`, `sd_stats.py`, `sd_figure.py`, `sd_first_hour.py`.
-- **`calibration/`**, **`posture/`**: the code of notebooks 3 and 2.
+- **`calibration/`**: the code of notebook 3, and the labelled clips (videos, answer keys, labels) the current cutoffs
+  were chosen from (`calibration/threshold_clips/`, `calibration/detailed_check/`; see `calibration/README.md`).
+- **`posture/`**: the code of notebook 2.
 
 ## Tables
 
@@ -114,4 +116,5 @@ current sample, and as the one being compared against 2 s later. If the timing d
 **When to worry:** a few samples out of about 86,400 per 12 h are negligible. Hundreds with an off lag suggest lost
 frames; many without timestamp mean the txt is shorter than the video; check any `WARNING` line.
 
-The videos and the `analysis/` results are not part of the repository. Share those separately.
+The recordings' videos and their `analysis/` results are not part of the repository. Share those separately. The
+only videos in it are the short calibration clips in `calibration/` (about 350 MB).

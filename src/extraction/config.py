@@ -123,7 +123,7 @@ MIN_CHANGED_PX = 100    # N; 0 = no size rule. Chosen from 12 labelled baseline 
 MIN_MOVE_S = 3.0        # 0 = no duration rule
 MAX_DIP_S = 0.5         # a dip below the criteria up to this long does not interrupt a movement (0 = no tolerance)
 HEAD_PX = 325           # a movement piece (<= 7 s) whose peak changed_px reaches this is head movement (src/extraction/states.py);
-                        # from the labelled millipede baseline / threshold clips (threshold_clips/)
+                        # from the labelled millipede baseline / threshold clips (calibration/threshold_clips/)
 # Both are defaults: a recording can have its own in the columns min_px / head_px of sessions.csv (03_calibration.ipynb).
 
 

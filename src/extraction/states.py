@@ -1,4 +1,4 @@
-"""Three states per sample from the exported changed_px (rule set on 90 hand-labelled millipede clips, see threshold_clips).
+"""Three states per sample from the exported changed_px (rule set on 90 hand-labelled millipede clips, see calibration/threshold_clips).
 
 moving   changed_px >= MIN_CHANGED_PX, sustained (measure.sustained); no noise rule.
 Each movement is cut into pieces of at most WIN_S (the length of the labelled clips); every piece is

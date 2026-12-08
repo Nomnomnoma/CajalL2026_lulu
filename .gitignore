@@ -8,3 +8,6 @@ __pycache__/
 *.avi
 *.mp4
 analysis/
+
+# Exception: the labelled calibration clips are small and fixed, kept with their labels
+!calibration/**/*.mp4
