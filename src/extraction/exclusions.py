@@ -9,7 +9,7 @@ import pandas as pd
 
 import config as C
 
-EXCLUSIONS_CSV = Path(__file__).resolve().parent.parent / "exclusions.csv"
+EXCLUSIONS_CSV = Path(__file__).resolve().parents[2] / "exclusions.csv"
 
 
 def apply(df, times, species, recording):

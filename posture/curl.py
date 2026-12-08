@@ -1,4 +1,4 @@
-"""Helpers of posture.ipynb: run the curl classifier (posture/curl_classifier_claude.py) on one recording.
+"""Helpers of 02_posture.ipynb: run the curl classifier (posture/curl_classifier_claude.py) on one recording.
 
     import curl as Q
     Q.setup(ROOT, "millipede", "sd4h")       # project folder: <video folder>/curl_project (the DATA folder)
@@ -25,7 +25,7 @@ SCRIPT = HERE / "curl_classifier_claude.py"
 PYTHON = REPO / ".venv_posture" / "Scripts" / "python.exe"
 VIDEO_COMMANDS = {"setup": "first", "sample": "all", "predict": "all"}     # commands that take --video
 SEL = {}
-sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "src" / "extraction"))
 
 
 def setup(root, species, recording, project="curl_project", python=None):

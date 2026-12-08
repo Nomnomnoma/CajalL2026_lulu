@@ -17,6 +17,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))   # config, export...
+
 import config as C
 
 SMOOTH = {"cockroach": 10, "millipede": 30}     # moving average (minutes); head % is noisier
@@ -141,7 +143,7 @@ def figure(species="cockroach"):
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper left", bbox_to_anchor=(L - 0.008, 0.71), frameon=False, fontsize=10.5, handlelength=1.8,
                labelspacing=0.8)
-    out = Path(__file__).resolve().parent.parent / "figures" / f"sd4h_vs_baseline_{species}"
+    out = Path(__file__).resolve().parents[2] / "figures" / f"sd4h_vs_baseline_{species}"
     fig.savefig(out.with_suffix(".svg"), bbox_inches="tight")
     fig.savefig(out.with_suffix(".png"), dpi=200, bbox_inches="tight", facecolor="white")
     print(f"saved {out}.svg / .png")

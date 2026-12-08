@@ -2,35 +2,37 @@
 
 Measures animal activity in overhead videos from frame-to-frame pixel change inside one hand-drawn polygon per animal.
 
-**Start here: `01_pipeline.ipynb`** takes one recording from its videos to the activity files: which inputs are
-needed (first of all its row in `sessions.csv`), then annotate → measure → export, with a check after every step
-and recipes for redoing one part (floor width, times, cutoff). Then `results.ipynb`.
+## Notebooks, in order
 
-Two optional notebooks plug into it, each with its code in its own folder; what they make goes to the recording's
-data folder, not into the repository:
-- **`calibration.ipynb`** (code in `calibration/`): for a new camera setup or species, chooses the movement cutoffs
-  (`diff_threshold`, `min_px`, `head_px` in `sessions.csv`) from short clips you label blind.
-- **`posture.ipynb`** (code in `posture/`, millipedes): trains the curl classifier for one data set (one model per
-  data set, fitted to it) and scores every 10 s whether each animal is curled; registered in `sessions.csv`
-  (`curl_project`) and added to the export. It needs its own environment (`posture/requirements.txt`, Python 3.11).
+| # | Notebook | What it does | Code |
+|---|---|---|---|
+| 1 | **`01_pipeline.ipynb`** — start here | one recording from its videos to the activity files: the inputs (first of all its row in `sessions.csv`), then annotate → measure → export, with a check after every step and recipes for redoing one part (floor width, times, cutoff) | `src/extraction/` |
+| 2 | `02_posture.ipynb` (optional, millipedes) | trains the curl classifier for one data set (one model per data set, fitted to it) and scores every 10 s whether each animal is curled; registered in `sessions.csv` (`curl_project`) and added to the export. Needs its own environment (`posture/requirements.txt`, Python 3.11) | `posture/` |
+| 3 | `03_calibration.ipynb` (optional) | for a new camera setup or species: chooses the movement cutoffs (`diff_threshold`, `min_px`, `head_px` in `sessions.csv`) from short clips you label blind | `calibration/` |
+| 4 | **`04_results.ipynb`** | the results of one species from the exported files: actograms, light / dark summary, day-to-day variability, rhythm (periodograms, autocorrelation, cosinor), statistics (mixed models), raw signal. Millipedes: % of time with head movement (325 px rule) and % curled; cockroaches: `changed_px` only | `src/plotting/` |
+| 5 | `05_sd_stats.ipynb` | 4-h sleep deprivation vs baseline, in 2-h bins: mixed model, per-bin contrasts with FDR | `src/plotting/` |
 
-- `src/annotate.py`: finds camera moves and asks you to draw the animal polygons (saved to `analysis/rois.json`)
-- `src/measure.py`: computes the pixel change per animal over time
-- **`results.ipynb`: the results of one species in one place** (`SPECIES` in its first cell): actograms, light / dark summary,
-  day-to-day variability, rhythm (periodograms, autocorrelation, cosinor), statistics (mixed models), raw signal.
-  Millipedes: % of time with head movement (325 px rule) and % curled; cockroaches: `changed_px` only (no movement
-  cutoff decided, they do not curl). Code in `src/actogram.py`, `src/summary.py`, `src/results.py`
-- `pixel_change.ipynb`: plots and analysis of one animal in all its recordings (`SPECIES` and `NUMBER` in its setup cell; independent of `config.py`)
-- `actogram.ipynb`: actograms with every option explained (`actogram(1)`, `actogram_all()`; code in `src/actogram.py`)
-- `src/export.py`: saves one file per animal and recording in `EXPORT_DIR`, outside the video folders; for
-  millipedes also the curl classifier's posture (columns `posture`, `posture_prob`, see `src/posture.py`); for every
-  recording the movement classes `movement_rule` (and `movement_model`, millipede baseline only)
-- `compare_animals.ipynb`: plots of the exported files, across animals and recordings
-- `src/summary.py`: interactive day / night summary of all animals of a species
+Posture and calibration write what they make (projects, clips, labels) into the recording's data folder, not into the
+repository. The older exploratory notebooks (actogram, pixel_change, compare_animals, daily_movement, awake_states)
+were removed; they are kept in git under the tag `pre-cleanup` (`git show pre-cleanup:pixel_change.ipynb > old.ipynb`).
+
+## Code
+
+- **`src/extraction/`**: from videos to the activity files. `annotate.py` (polygons, saved to `analysis/rois.json`),
+  `measure.py` (pixel change per animal over time), `export.py` (one file per animal and recording in `EXPORT_DIR`,
+  outside the video folders, with the movement classes `movement_rule`, for millipedes the posture `posture` /
+  `posture_prob` and, baseline only, `movement_model`), `config.py` (settings, **including `ROOT`, the folder that
+  holds all recordings**), and their helpers (`camera`, `video_io`, `lights`, `exclusions`, `states`,
+  `movement_classes`, `posture`, `head_features`, `pipeline`).
+- **`src/plotting/`**: reads only the exported files. `results.py`, `actogram.py`, `summary.py` (interactive day /
+  night summary), `recordings.py`, `sd_stats.py`, `sd_figure.py`, `sd_first_hour.py`.
+- **`calibration/`**, **`posture/`**: the code of notebooks 3 and 2.
+
+## Tables
+
 - `animals.csv`: which polygon is which real animal (see below)
-- `src/config.py`: settings, **including `ROOT`, the folder that holds all recordings (change it to your own path), and `SPECIES` / `RECORDING` / `ANIMAL` / `VIEW`, which choose the recording.**
-- `sessions.csv`: one row per recording folder: species, recording type (`baseline`, `threshold`, `detailed`, `cajal`, `sd4h`), animal, its folder under `ROOT`, the file patterns of its top / bottom videos (empty = no such camera), its own diff threshold and notes. A new recording folder only needs a row here (and its animals in `animals.csv`). Recordings with an animal are named `<recording>_<animal>` (`detailed_3`, `cajal_4`), e.g. `python annotate.py --rec cockroach cajal_4`.
-- `clock_corrections.csv`: videos whose recorder clock was wrong (e.g. started from a laptop in another timezone): folder, video name (without .avi), `shift_s` added to the file-name time and to every Timers.txt timestamp, note. The raw files stay untouched; after adding a row run `python measure.py --rec <species> <recording> --retime` and export again.
+- `sessions.csv`: one row per recording folder: species, recording type (`baseline`, `threshold`, `detailed`, `cajal`, `sd4h`), animal, its folder under `ROOT`, the file patterns of its top / bottom videos (empty = no such camera), its own diff threshold, movement rule (`min_px`, `head_px`), curl project and notes. A new recording folder only needs a row here (and its animals in `animals.csv`). Recordings with an animal are named `<recording>_<animal>` (`detailed_3`, `cajal_4`), e.g. `python src/extraction/annotate.py --rec cockroach cajal_4`.
+- `clock_corrections.csv`: videos whose recorder clock was wrong (e.g. started from a laptop in another timezone): folder, video name (without .avi), `shift_s` added to the file-name time and to every Timers.txt timestamp, note. The raw files stay untouched; after adding a row run `python src/extraction/measure.py --rec <species> <recording> --retime` and export again.
 
 ## Setup (Windows, Python 3.8, 64-bit)
 
@@ -43,13 +45,13 @@ ffmpeg is included through the `imageio-ffmpeg` package, so you don't need to in
 
 ## Run
 
-From `01_pipeline.ipynb`, or from a terminal (the recording chosen in `src/config.py`, or `--rec <species> <recording>`;
+From `01_pipeline.ipynb`, or from a terminal (the recording chosen in `src/extraction/config.py`, or `--rec <species> <recording>`;
 `ROOT` from the environment variable `ACTIVITY_ROOT` if set, else `config.py`):
 
 ```powershell
-.\.venv\Scripts\python.exe src\annotate.py
-.\.venv\Scripts\python.exe src\measure.py
-.\.venv\Scripts\python.exe src\export.py
+.\.venv\Scripts\python.exe src\extraction\annotate.py
+.\.venv\Scripts\python.exe src\extraction\measure.py
+.\.venv\Scripts\python.exe src\extraction\export.py
 ```
 
 ## Animals
@@ -89,7 +91,7 @@ To correct the times of results that were measured before this, without decoding
 `time` column in place, for the `DATA_DIR` in `config.py`):
 
 ```powershell
-.\.venv\Scripts\python.exe src\measure.py --retime
+.\.venv\Scripts\python.exe src\extraction\measure.py --retime
 ```
 
 ### Reading the output of `measure.py`

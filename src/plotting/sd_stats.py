@@ -1,4 +1,4 @@
-"""Sleep deprivation (sd4h) vs baseline in 2-h bins: one mixed model, then per-bin contrasts with FDR (sd_stats.ipynb).
+"""Sleep deprivation (sd4h) vs baseline in 2-h bins: one mixed model, then per-bin contrasts with FDR (05_sd_stats.ipynb).
 
     import sd_stats as S
     b = S.bins("cockroach")          # one row per animal, day and 2-h bin (baseline and SD)
@@ -25,6 +25,10 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))   # config, export...
 
 import config as CFG    # not "C": patsy formulas use C() for categories
 import sd_figure as F

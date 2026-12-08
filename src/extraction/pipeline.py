@@ -3,7 +3,7 @@
     import pipeline as P
     P.setup(ROOT, "cockroach", "cajal_4")    # which recording; also passes ROOT to the scripts run below
     P.check()                                # what is there and what is missing, step by step
-    P.run("annotate.py")                     # = python src/annotate.py --rec cockroach cajal_4 --view bottom
+    P.run("annotate.py")                     # = python src/extraction/annotate.py --rec cockroach cajal_4 --view bottom
     P.run("measure.py", "--test", "600")     # extra options after the script name
     print(P.command("measure.py"))           # the same as a PowerShell command, to run in a terminal instead
     P.exported()                             # the files export.py wrote for this recording
@@ -21,7 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 SRC = Path(__file__).resolve().parent
-REPO = SRC.parent
+REPO = SRC.parents[1]
 SEL = {}            # the recording chosen with setup(): species, recording, view
 
 
@@ -65,7 +65,7 @@ def check():
     mp, hp = C.rule_px(sp, rec)
     own = (row.get("min_px") or "").strip() or (row.get("head_px") or "").strip()
     _ok(None, f"movement rule: moving >= {mp} px for {C.MIN_MOVE_S:g} s, head >= {hp} px "
-              + ("(own values, sessions.csv)" if own else "(defaults of config.py; calibration.ipynb for a new setup)"))
+              + ("(own values, sessions.csv)" if own else "(defaults of config.py; 03_calibration.ipynb for a new setup)"))
     if not C.DATA_DIR.exists():
         _ok(False, f"folder not found: {C.DATA_DIR} (ROOT or the folder column of sessions.csv)")
         return
@@ -95,7 +95,7 @@ def check():
         there = proj is not None and (C.DATA_DIR / proj).exists()
         _ok(True if there else (False if proj else None), f"curl classifier project (sessions.csv curl_project): "
             + (f"{proj}" + ("" if there else " - not found") if proj
-               else "none: no posture in the export (posture.ipynb makes one)"))
+               else "none: no posture in the export (02_posture.ipynb makes one)"))
 
     print("1. Annotate")
     rois = {}

@@ -1,14 +1,14 @@
 """Movement class of every 2 Hz sample, for plots of % of time: "head" (big: the head moves, probably awake),
 "small" (antennae / legs only), "still"; NaN = no data, excluded, or not classified.
 
-    movement_classes.rule(px)                     # any recording: the 325 px rule (src/states.py)
-    movement_classes.model(rec, animal)           # millipede baseline only: the linear model (src/head_model.json)
+    movement_classes.rule(px)                     # any recording: the 325 px rule (src/extraction/states.py)
+    movement_classes.model(rec, animal)           # millipede baseline only: the linear model (src/extraction/head_model.json)
     movement_classes.saved(species, recording, animal, "rule")   # what export.py saved (columns movement_rule /
                                                   # movement_model in activity_data), indexed by time; None if not saved
 
 Both classify pieces of at most 7 s, so the finest useful resolution is ~7 s; per sample the class of its piece is repeated.
 rule:  moving = changed_px >= 100 for 3 s; head = peak >= 325 px, small = below.
-model: hand-made shape / size features of each piece, measured on the videos (src/head_features.py), classified
+model: hand-made shape / size features of each piece, measured on the videos (src/extraction/head_features.py), classified
        quiet / limbs / head; tested on 54 random labelled baseline clips: it finds ~2/3 of the head movements
        (fewer in the dark), small head movements are often called limbs.
 """

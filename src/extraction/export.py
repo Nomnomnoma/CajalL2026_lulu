@@ -16,7 +16,7 @@ One file per animal and recording: <animal>_<recording>_<first date>_<last date>
   posture, posture_prob   millipedes only (recordings in posture.PROJECT): curled / intermediate / uncurled / absent /
                unknown from the curl classifier (10-s intervals, every sample gets the label of its interval), and the
                classifier's probability of that label. Empty where no interval or no pixel data.
-  movement_rule   head / small / still from changed_px with the 325 px rule (src/states.py, movement_classes.rule);
+  movement_rule   head / small / still from changed_px with the 325 px rule (src/extraction/states.py, movement_classes.rule);
                every recording, but validated on millipede baseline / threshold only
   movement_model  head / small / still from the linear model (movement_classes.model); millipede baseline only
                Both: empty where there is no pixel data (or the piece was an artefact); pieces of at most 7 s.
@@ -35,7 +35,7 @@ import config as C
 import exclusions
 import lights
 
-ANIMALS_CSV = Path(__file__).resolve().parent.parent / "animals.csv"
+ANIMALS_CSV = Path(__file__).resolve().parents[2] / "animals.csv"
 
 
 def box_of(poly):

@@ -25,6 +25,9 @@ import numpy as np
 import pandas as pd
 from matplotlib.widgets import CheckButtons, RadioButtons
 
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))   # config, export...
+
 import config as C
 from export import LABELS, load_all, measure
 
@@ -34,8 +37,8 @@ NBIN = 24 * 60 // BIN_MIN
 ZT = (np.arange(NBIN) + 0.5) * BIN_MIN / 60
 EDGES = np.linspace(0, 24, NBIN + 1)
 ORDER = ["baseline", "detailed", "cajal", "threshold", "sd4h"]
-TYPE_COLORS = {"baseline": "#2a78d6", "detailed": "#eb6834", "threshold": "#4a3aa7", "cajal": "#1f9e6e", "sd4h": "#e34948"}      # as in compare_animals.ipynb
-COLORS = ["#2a78d6", "#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#008300", "#e87ba4", "#eb6834"]
+TYPE_COLORS = {"baseline": "#2a78d6", "detailed": "#eb6834", "threshold": "#4a3aa7", "cajal": "#1f9e6e", "sd4h": "#e34948"}
+COLORS =["#2a78d6", "#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#008300", "#e87ba4", "#eb6834"]
 ALL = "all"
 NORMALISE, ANIMAL_SEM, SEPARATE = "normalise", "animal SEM", "types separate"
 MIN_CYCLES = 3                # animal SEM is drawn only in bins with at least this many cycles
@@ -77,7 +80,7 @@ def sem(x):
 
 
 def set_display(popup):
-    """Separate Qt window or notebook; see compare_animals.ipynb."""
+    """Separate Qt window or notebook."""
     inline = "inline" in plt.get_backend()
     if "IPython" in sys.modules and sys.modules["IPython"].get_ipython() is not None:
         magic = sys.modules["IPython"].get_ipython().run_line_magic

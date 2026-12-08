@@ -1,4 +1,4 @@
-"""Actograms: one row per day from lights on (ZT0), days below one another. Used by actogram.ipynb and results.ipynb.
+"""Actograms: one row per day from lights on (ZT0), days below one another. Used by 04_results.ipynb.
 
     import actogram as A
     A.use("millipede")                        # reads all recordings of the species once
@@ -15,6 +15,9 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))   # config, export...
 
 import config as C
 import lights
@@ -66,9 +69,9 @@ def binned(r_, animal, o):
     if sig == "px":
         parts = [px]
     else:
-        c = MC.saved(r_.species, r_.name, animal, sig)                      # saved by src/export.py
+        c = MC.saved(r_.species, r_.name, animal, sig)                      # saved by src/extraction/export.py
         if c is None:
-            print(f"{animal}, {r_.title}: movement_{sig} is not in the exported file (rerun src/export.py); computed now")
+            print(f"{animal}, {r_.title}: movement_{sig} is not in the exported file (rerun src/extraction/export.py); computed now")
             c = MC.rule(px) if sig == "rule" else MC.model(r_, animal)
         parts = [100 * (c == k).astype(float).where(c.notna()) for k in ("head", "small")]
     s = parts[0]
@@ -95,7 +98,7 @@ def binned(r_, animal, o):
         b["post"] = posture_runs(r_, animal)
         if b["post"] is None:
             del b["post"]
-            print(f"{animal}, {r_.title}: no posture in the exported file (only millipedes have it, written by src/export.py); drawn without the band")
+            print(f"{animal}, {r_.title}: no posture in the exported file (only millipedes have it, written by src/extraction/export.py); drawn without the band")
     return b
 
 

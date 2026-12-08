@@ -1,4 +1,4 @@
-"""Cutoffs that agree best with the labels of one clip set (calibration.ipynb, step 5).
+"""Cutoffs that agree best with the labels of one clip set (03_calibration.ipynb, step 5).
 
     import evaluate as E
     t = E.load(folder)                    # answer key + labels (first pass); E.load(folder, who="ana") for one person
@@ -7,7 +7,7 @@
     E.sweep(t, "moving"); E.sweep(t, "head")   # agreement at every candidate value
     E.plot(t, min_px=100, head_px=325)    # peak changed_px of every clip by label, with the cutoffs
 
-Labels -> classes of the rule (src/states.py): quiet = still; antennae / legs = small; small head and clear head /
+Labels -> classes of the rule (src/extraction/states.py): quiet = still; antennae / legs = small; small head and clear head /
 body movement = head; unclear is left out.
 moving: the rule's test on the clip's own samples: changed_px >= min_px for MIN_MOVE_S, dips of MAX_DIP_S bridged
   (as measure.sustained). Compared with: labelled anything but quiet.
@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "extraction"))
 import config as C          # noqa: E402
 
 KEY = "answer_key_do_not_open.csv"

@@ -22,7 +22,7 @@ from export import box_of
 from video_io import sample_frames
 
 # Classifier project of each recording: column curl_project of sessions.csv, a folder relative to the recording's video
-# folder (made with posture.ipynb). Their chambers (millipede_arousal1, 2, 3...) are matched to our animals by box, so
+# folder (made with 02_posture.ipynb). Their chambers (millipede_arousal1, 2, 3...) are matched to our animals by box, so
 # their numbering does not matter (threshold: arousal2 = iule_4, arousal3 = iule_5; cajal: the project's number is not
 # the animal's, the folder is).
 PROJECT = {k: r["curl_project"] for k, r in C.SESSIONS.items() if (r.get("curl_project") or "").strip()}

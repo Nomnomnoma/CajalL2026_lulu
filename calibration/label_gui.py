@@ -1,4 +1,4 @@
-"""Label the clips of one set with the keyboard (calibration.ipynb, step 4).
+"""Label the clips of one set with the keyboard (03_calibration.ipynb, step 4).
 
     python calibration/label_gui.py <set folder> [--who NAME]     # -> <set folder>/labels_<NAME>.csv
 
@@ -9,7 +9,7 @@ Plays one clip at a time, in shuffled order, without showing animal, phase or pi
 counts (green frame, "JUDGE NOW"); CONTEXT_S before and after is shown. It loops until you press a key, and keys are
 ignored until the judged stretch has been shown once. Every key press is saved at once: close the window any time
 and start again to continue. REPEAT_FRAC of the clips come a second time at the end, to see how repeatable you are.
-Several people: each with their own --who; calibration.ipynb compares them.
+Several people: each with their own --who; 03_calibration.ipynb compares them.
 """
 import argparse
 import random

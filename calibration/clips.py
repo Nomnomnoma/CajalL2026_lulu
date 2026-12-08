@@ -1,11 +1,11 @@
-"""Blind labelling clips from a measured recording, to choose the movement cutoffs (calibration.ipynb).
+"""Blind labelling clips from a measured recording, to choose the movement cutoffs (03_calibration.ipynb).
 
     import clips
     w = clips.windows("cockroach", "baseline")          # every 7-s window of every animal, with its changed_px
     c = clips.choose(w, per_stratum=4)                  # a random set, the same number in every px range and phase
     clips.write(c, clips.set_dir("cockroach", "baseline", "set1"))   # the clips + answer key, in the DATA folder
 
-A window = WIN samples (7 s, the length of a movement piece in src/states.py) of one animal, on a fixed grid.
+A window = WIN samples (7 s, the length of a movement piece in src/extraction/states.py) of one animal, on a fixed grid.
 Its clip shows the animal's polygon area at the full video frame rate: CONTEXT_S before, the judged stretch
 (from LAG_S before the first sample, since each sample compares with the frame LAG_S earlier, to the last sample),
 CONTEXT_S after. A strip on top says "clip N", with "JUDGE NOW" in yellow during the judged stretch.
@@ -23,7 +23,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "extraction"))
 import config as C          # noqa: E402
 import lights               # noqa: E402
 from video_io import sample_frames   # noqa: E402

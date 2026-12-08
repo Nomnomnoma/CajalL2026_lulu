@@ -20,7 +20,7 @@ EXPORT_DIR = ROOT / "activity_data"                         # written by export.
 # under ROOT, which video files are the top / bottom camera (empty = no such camera), its own diff threshold (empty =
 # the default) and notes. A new folder = a new row there; nothing to change in the code. A recording with an animal is
 # called <recording>_<animal> everywhere else (detailed_3, cajal_4: animals.csv, exports, --rec); the others baseline...
-SESSIONS_CSV = Path(__file__).resolve().parent.parent / "sessions.csv"
+SESSIONS_CSV = Path(__file__).resolve().parents[2] / "sessions.csv"
 # Columns separated by ";" so that Excel with French settings opens it in columns (and saves it back with ";");
 # a file with "," is read as well.
 # The same for animals.csv, exclusions.csv and clock_corrections.csv (read them with csv_sep).
@@ -122,9 +122,9 @@ MOVE_K = 5
 MIN_CHANGED_PX = 100    # N; 0 = no size rule. Chosen from 12 labelled baseline clips (2 'no' at ~50 px, 'yes' from ~100 px)
 MIN_MOVE_S = 3.0        # 0 = no duration rule
 MAX_DIP_S = 0.5         # a dip below the criteria up to this long does not interrupt a movement (0 = no tolerance)
-HEAD_PX = 325           # a movement piece (<= 7 s) whose peak changed_px reaches this is head movement (src/states.py);
+HEAD_PX = 325           # a movement piece (<= 7 s) whose peak changed_px reaches this is head movement (src/extraction/states.py);
                         # from the labelled millipede baseline / threshold clips (threshold_clips/)
-# Both are defaults: a recording can have its own in the columns min_px / head_px of sessions.csv (calibration.ipynb).
+# Both are defaults: a recording can have its own in the columns min_px / head_px of sessions.csv (03_calibration.ipynb).
 
 
 def rule_px(species=None, recording=None):

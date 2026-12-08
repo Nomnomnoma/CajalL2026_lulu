@@ -1,4 +1,4 @@
-"""Results of one species from the exported files (activity_data, written by export.py). Used by results.ipynb.
+"""Results of one species from the exported files (activity_data, written by export.py). Used by 04_results.ipynb.
 
     import results as R
     R.use("millipede")                  # reads the exported files once
@@ -18,6 +18,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.signal import lombscargle
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))   # config, export...
 
 import config as C
 import recordings
