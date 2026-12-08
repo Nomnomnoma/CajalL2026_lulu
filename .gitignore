@@ -1,5 +1,5 @@
 # Python environment (each person creates their own, see README)
-.venv/
+.venv*/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

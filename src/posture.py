@@ -21,19 +21,11 @@ import config as C
 from export import box_of
 from video_io import sample_frames
 
-# classifier project of each recording, inside its video folder. Their chambers (millipede_arousal1, 2, 3...) are
-# matched to our animals by box, so their numbering does not matter (threshold: arousal2 = iule_4, arousal3 = iule_5)
-PROJECT = {("millipede", "baseline"): "curl_claude_handover_2026-12-04/curl_claude_project",
-           ("millipede", "threshold"): "curl_claude_arousal_threshold/curl_claude_project_v2",
-           # close-ups: one animal per video; the projects sit next to the video folders
-           ("millipede", "detailed_1"): "../curl_claude_project_detailedIule/curl_claude_project_detailedIule1",
-           ("millipede", "detailed_X"): "../curl_claude_project_detailedIule/curl_claude_project_detailedIuleX",
-           # cajal close-ups (bottom camera): inside the video folder; the project's number is not the animal's (folder = animal)
-           ("millipede", "cajal_1"): "curl_claude_project_detailedIuleCajal2",
-           ("millipede", "cajal_4"): "curl_claude_project_detailedIuleCajal1",
-           ("millipede", "cajal_5"): "curl_claude_project_detailedIuleCajal3",
-           # 4-h sleep deprivation: chambers millipede_SD1-3 matched by box like the baseline
-           ("millipede", "sd4h"): "curl_claude_project_Iule_sleepdeprivation4hr"}
+# Classifier project of each recording: column curl_project of sessions.csv, a folder relative to the recording's video
+# folder (made with posture.ipynb). Their chambers (millipede_arousal1, 2, 3...) are matched to our animals by box, so
+# their numbering does not matter (threshold: arousal2 = iule_4, arousal3 = iule_5; cajal: the project's number is not
+# the animal's, the folder is).
+PROJECT = {k: r["curl_project"] for k, r in C.SESSIONS.items() if (r.get("curl_project") or "").strip()}
 NAMES = {"Curling": "curled", "Non-curling": "uncurled", "Intermediate": "intermediate", "No millipede": "absent", "Unknown": "unknown"}
 
 

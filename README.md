@@ -2,6 +2,18 @@
 
 Measures animal activity in overhead videos from frame-to-frame pixel change inside one hand-drawn polygon per animal.
 
+**Start here: `01_pipeline.ipynb`** takes one recording from its videos to the activity files: which inputs are
+needed (first of all its row in `sessions.csv`), then annotate → measure → export, with a check after every step
+and recipes for redoing one part (floor width, times, cutoff). Then `results.ipynb`.
+
+Two optional notebooks plug into it, each with its code in its own folder; what they make goes to the recording's
+data folder, not into the repository:
+- **`calibration.ipynb`** (code in `calibration/`): for a new camera setup or species, chooses the movement cutoffs
+  (`diff_threshold`, `min_px`, `head_px` in `sessions.csv`) from short clips you label blind.
+- **`posture.ipynb`** (code in `posture/`, millipedes): trains the curl classifier for one data set (one model per
+  data set, fitted to it) and scores every 10 s whether each animal is curled; registered in `sessions.csv`
+  (`curl_project`) and added to the export. It needs its own environment (`posture/requirements.txt`, Python 3.11).
+
 - `src/annotate.py`: finds camera moves and asks you to draw the animal polygons (saved to `analysis/rois.json`)
 - `src/measure.py`: computes the pixel change per animal over time
 - **`results.ipynb`: the results of one species in one place** (`SPECIES` in its first cell): actograms, light / dark summary,
@@ -30,6 +42,9 @@ py -3.8 -m venv .venv        # or: & "C:\path\to\Python38\python.exe" -m venv .v
 ffmpeg is included through the `imageio-ffmpeg` package, so you don't need to install it separately.
 
 ## Run
+
+From `01_pipeline.ipynb`, or from a terminal (the recording chosen in `src/config.py`, or `--rec <species> <recording>`;
+`ROOT` from the environment variable `ACTIVITY_ROOT` if set, else `config.py`):
 
 ```powershell
 .\.venv\Scripts\python.exe src\annotate.py

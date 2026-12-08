@@ -1,6 +1,7 @@
 """Settings for the simple pixel-change pipeline."""
 import csv
 import json
+import os
 import statistics
 from pathlib import Path
 
@@ -10,7 +11,9 @@ RECORDING = "sd4h"     # "baseline", "threshold", "detailed" (close-ups, top + b
 ANIMAL = "4"               # detailed / cajal only: which animal (column animal of sessions.csv: "1", "3", "X"...)
 VIEW = "top"               # "top" or "bottom" (camera under the box); a recording with only one camera (cajal) takes that one
 
-ROOT = Path(r"C:\Users\i-enb\Desktop\copressed file")     # the folder that holds all the recordings
+# The folder that holds all the recordings. 01_pipeline.ipynb sets it through the environment variable ACTIVITY_ROOT
+# (also for the scripts it runs); without it, this default. Change the default to your own path.
+ROOT = Path(os.environ.get("ACTIVITY_ROOT") or r"C:\Users\i-enb\Desktop\copressed file")
 EXPORT_DIR = ROOT / "activity_data"                         # written by export.py
 
 # Every recording folder is one row of sessions.csv (next to README.md): species, recording type, animal, its folder
@@ -119,6 +122,15 @@ MOVE_K = 5
 MIN_CHANGED_PX = 100    # N; 0 = no size rule. Chosen from 12 labelled baseline clips (2 'no' at ~50 px, 'yes' from ~100 px)
 MIN_MOVE_S = 3.0        # 0 = no duration rule
 MAX_DIP_S = 0.5         # a dip below the criteria up to this long does not interrupt a movement (0 = no tolerance)
+HEAD_PX = 325           # a movement piece (<= 7 s) whose peak changed_px reaches this is head movement (src/states.py);
+                        # from the labelled millipede baseline / threshold clips (threshold_clips/)
+# Both are defaults: a recording can have its own in the columns min_px / head_px of sessions.csv (calibration.ipynb).
+
+
+def rule_px(species=None, recording=None):
+    """(min_px, head_px) of the movement rule for one recording: sessions.csv columns min_px / head_px, empty = defaults."""
+    r = SESSIONS.get((species or SPECIES, recording or RECORDING_KEY), {})
+    return tuple(int((r.get(c) or "").strip() or d) for c, d in (("min_px", MIN_CHANGED_PX), ("head_px", HEAD_PX)))
 
 
 # Scale: every recording is shrunk so that the box floor is as wide as in the baseline of the same species.

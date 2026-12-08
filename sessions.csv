@@ -1,16 +1,16 @@
-﻿species;recording;animal;folder;top_glob;bottom_glob;diff_threshold;notes
-millipede;baseline;;Milleped baseline;*_Top.avi;;;
-millipede;threshold;;Milleped arousal threshold;*_Top.avi;;;
-millipede;detailed;1;millepede detailed view/Iule1;*_Top.avi;*_bottom.avi;24;threshold from 40 labelled clips (threshold_clips/set_det)
-millipede;detailed;X;millepede detailed view/Iulex;*_Top.avi;*_bottom.avi;24;threshold from 40 labelled clips (threshold_clips/set_det)
-millipede;cajal;1;millepede detailed view/Iule1_bottom_cajal;;*_bottom.avi;12;"close-up bottom 2026-12-01..04; folder = real animal (files are named Iule2 by the recording); no Timers.txt"
-millipede;cajal;4;millepede detailed view/Iule4_bottom_cajal;;*_top.avi;12;"close-up bottom 2026-12-01..04; bottom camera (files are named Iule1 and _top by the recording); no video 03/12 06:34-18:34 and 04/12 06:34-18:34; first two files 1 h late (recorder laptop in another timezone): corrected in clock_corrections.csv"
-millipede;cajal;5;millepede detailed view/Iule5_bottom_cajal;;*_Top.avi;12;"close-up bottom 2026-12-01..04; folder = real animal (files are named Iule3 and _Top by the recording); no Timers.txt"
-cockroach;baseline;;Cockroach baseline;*_Top.avi;;;
-cockroach;detailed;1;Cockroach detailed view/Blatte1;*_Top.avi;*_bottom.avi;;
-cockroach;detailed;3;Cockroach detailed view/Blatte3;*_Top.avi;*_bottom.avi;;
-cockroach;detailed;X;Cockroach detailed view/BlatteX;*_Top.avi;*_bottom.avi;;
-cockroach;cajal;3;Cockroach detailed view/Blatte3_bottom_cajal;;*_Top.avi;12;"close-up bottom 2026-12-01..04; bottom camera (files are named _Top by the recording)"
-cockroach;cajal;4;Cockroach detailed view/Blatte4_bottom_cajal;;*_bottom.avi;12;close-up bottom 2026-12-01..04
-millipede;sd4h;;Millepede SD4h;*_bottom.avi;;;"4-h sleep deprivation 2026-12-05..07; overhead camera of the 4 boxes (files are named Iule2 and _bottom by the recording); top-left box empty"
-cockroach;sd4h;;Cockroach SD4h;*_Top.avi;;;4-h sleep deprivation 2026-12-05..07
+﻿species;recording;animal;folder;top_glob;bottom_glob;diff_threshold;min_px;head_px;curl_project;notes
+millipede;baseline;;Milleped baseline;*_Top.avi;;;;;curl_claude_handover_2026-12-04/curl_claude_project;
+millipede;threshold;;Milleped arousal threshold;*_Top.avi;;;;;curl_claude_arousal_threshold/curl_claude_project_v2;
+millipede;detailed;1;millepede detailed view/Iule1;*_Top.avi;*_bottom.avi;24;;;../curl_claude_project_detailedIule/curl_claude_project_detailedIule1;threshold from 40 labelled clips (threshold_clips/set_det)
+millipede;detailed;X;millepede detailed view/Iulex;*_Top.avi;*_bottom.avi;24;;;../curl_claude_project_detailedIule/curl_claude_project_detailedIuleX;threshold from 40 labelled clips (threshold_clips/set_det)
+millipede;cajal;1;millepede detailed view/Iule1_bottom_cajal;;*_bottom.avi;12;;;curl_claude_project_detailedIuleCajal2;"close-up bottom 2026-12-01..04; folder = real animal (files are named Iule2 by the recording); no Timers.txt"
+millipede;cajal;4;millepede detailed view/Iule4_bottom_cajal;;*_top.avi;12;;;curl_claude_project_detailedIuleCajal1;"close-up bottom 2026-12-01..04; bottom camera (files are named Iule1 and _top by the recording); no video 03/12 06:34-18:34 and 04/12 06:34-18:34; first two files 1 h late (recorder laptop in another timezone): corrected in clock_corrections.csv"
+millipede;cajal;5;millepede detailed view/Iule5_bottom_cajal;;*_Top.avi;12;;;curl_claude_project_detailedIuleCajal3;"close-up bottom 2026-12-01..04; folder = real animal (files are named Iule3 and _Top by the recording); no Timers.txt"
+cockroach;baseline;;Cockroach baseline;*_Top.avi;;;;;;
+cockroach;detailed;1;Cockroach detailed view/Blatte1;*_Top.avi;*_bottom.avi;;;;;
+cockroach;detailed;3;Cockroach detailed view/Blatte3;*_Top.avi;*_bottom.avi;;;;;
+cockroach;detailed;X;Cockroach detailed view/BlatteX;*_Top.avi;*_bottom.avi;;;;;
+cockroach;cajal;3;Cockroach detailed view/Blatte3_bottom_cajal;;*_Top.avi;12;;;;"close-up bottom 2026-12-01..04; bottom camera (files are named _Top by the recording)"
+cockroach;cajal;4;Cockroach detailed view/Blatte4_bottom_cajal;;*_bottom.avi;12;;;;close-up bottom 2026-12-01..04
+millipede;sd4h;;Millepede SD4h;*_bottom.avi;;;;;curl_claude_project_Iule_sleepdeprivation4hr;"4-h sleep deprivation 2026-12-05..07; overhead camera of the 4 boxes (files are named Iule2 and _bottom by the recording); top-left box empty"
+cockroach;sd4h;;Cockroach SD4h;*_Top.avi;;;;;;4-h sleep deprivation 2026-12-05..07

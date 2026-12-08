@@ -22,9 +22,11 @@ CLASSIFIED = C.EXPORT_DIR / "head_features" / "baseline_classified.parquet"
 _cache = {}
 
 
-def rule(px):
-    """px: changed_px of one animal, indexed by time. Returns head / small / still / NaN per sample."""
-    s = states.classify(px)[0]
+def rule(px, species=None, recording=None):
+    """px: changed_px of one animal, indexed by time. Returns head / small / still / NaN per sample.
+    With species and recording: that recording's cutoffs (sessions.csv min_px / head_px), else the defaults."""
+    min_px, head_px = C.rule_px(species, recording) if recording else (C.MIN_CHANGED_PX, C.HEAD_PX)
+    s = states.classify(px, peak=head_px, min_px=min_px)[0]
     return s.where(s.isin(["head", "small", "still"]))
 
 

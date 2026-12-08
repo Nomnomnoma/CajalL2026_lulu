@@ -13,7 +13,7 @@ import pandas as pd
 import config as C
 import measure as M
 
-PEAK_PX, WIN_S, MAX_PX = 325, 7.0, 10000
+PEAK_PX, WIN_S, MAX_PX = C.HEAD_PX, 7.0, 10000    # PEAK_PX / MIN_CHANGED_PX: defaults; per recording C.rule_px()
 
 
 def pieces(on, blocks, n):
@@ -32,10 +32,11 @@ def pieces(on, blocks, n):
     return out
 
 
-def classify(px, peak=PEAK_PX):
-    """px: changed_px of one animal and recording, indexed by time (sorted). Returns (state per sample, table of pieces)."""
+def classify(px, peak=PEAK_PX, min_px=None):
+    """px: changed_px of one animal and recording, indexed by time (sorted). Returns (state per sample, table of pieces).
+    peak / min_px: the head and moving cutoffs (default HEAD_PX / MIN_CHANGED_PX of config.py)."""
     v = px.notna()
-    on = M.sustained((px >= C.MIN_CHANGED_PX).astype(float).where(v)).eq(1).values
+    on = M.sustained((px >= (C.MIN_CHANGED_PX if min_px is None else min_px)).astype(float).where(v)).eq(1).values
     gap = np.r_[True, np.diff(px.index.values) > np.timedelta64(int(2200 / C.SAMPLE_FPS), "ms")]
     x, state, rows = px.values, np.where(v, "still", "none").astype(object), []
     for s, e in pieces(on, np.cumsum(gap), int(WIN_S * C.SAMPLE_FPS)):

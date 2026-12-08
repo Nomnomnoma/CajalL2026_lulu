@@ -1,0 +1,19 @@
+# Environment of the curl classifier (posture/curl_classifier_claude.py). Separate from the main .venv:
+# it needs Python 3.11 and torch. Exact versions it was used with (Python 3.11, Windows 11).
+#
+#   py -3.11 -m venv .venv_posture
+#   .\.venv_posture\Scripts\python.exe -m pip install -r posture\requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+#
+# The extra index gives the CPU version of torch (no NVIDIA card needed, much smaller download).
+# opencv-python, not -headless: the labelling windows need the GUI version.
+# On first use torchvision downloads the MobileNetV3-Small weights (~10 MB), once.
+numpy==2.4.6
+pandas==3.1.2
+opencv-python==5.1.0.95
+scikit-learn==1.9.1
+joblib==1.6.0
+scipy==1.17.1
+matplotlib==3.11.2
+pillow==13.0.0
+torch==2.15.0
+torchvision==0.29.2

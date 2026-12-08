@@ -113,11 +113,11 @@ def extras(species, recording):
     return (posture.load(r) if want_post else None), (r if want_model else None)
 
 
-def movement(out, r, animal):
+def movement(out, r, animal, species, recording):
     """movement_rule (and movement_model if r is given) of one animal, aligned to out."""
     import movement_classes as MC
     px = out.set_index("time")["changed_px"]
-    m = pd.DataFrame({"movement_rule": pd.Categorical(MC.rule(px).values, categories=MOVE)}, index=out.index)
+    m = pd.DataFrame({"movement_rule": pd.Categorical(MC.rule(px, species, recording).values, categories=MOVE)}, index=out.index)
     if r is not None:
         c = MC.model(r, animal)
         if not c.index.equals(pd.DatetimeIndex(out["time"])):
@@ -172,7 +172,7 @@ def export(species, recording, view="top"):
                          .set_axis(["changed_px", "mean_diff"], axis=1)], axis=1)
         if post is not None:
             out = pd.concat([out, per_sample(post[post["animal"] == animal], out["time"], out["changed_px"].notna())], axis=1)
-        out = pd.concat([out, movement(out, r, animal)], axis=1)
+        out = pd.concat([out, movement(out, r, animal, species, recording)], axis=1)
         path = out_dir / f"{animal}_{recording}{tag}_{t0:%Y-%m-%d}_{t1:%Y-%m-%d}.parquet"
         out.to_parquet(path, index=False)
         rows.append(dict(file=path.name, species=species, recording=recording, animal=animal, roi=roi, start=t0, end=t1,
