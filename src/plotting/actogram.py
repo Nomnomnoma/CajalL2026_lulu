@@ -62,7 +62,8 @@ def binned(r_, animal, o):
     """BIN_MIN-min bins of one animal in one recording, one row per lights-on. None (with a message) if too short.
     signal "px": v = mean changed_px; "rule": v = % of the classified time with head movement, v2 = with small movement."""
     px = r_.df[f"{animal}__changed_px"]
-    if o["signal"] == "px":
+    sig = o["signal"]
+    if sig == "px":
         parts = [px]
     else:
         c = MC.saved(r_.species, r_.name, animal)                           # saved by src/extraction/export.py
