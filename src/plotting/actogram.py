@@ -25,7 +25,7 @@ import movement_classes as MC
 import posture as PO
 import recordings
 
-SIGNAL = "px"        # "px" mean changed_px; "rule" or "model": % of time with head / small movement
+SIGNAL = "px"        # "px" mean changed_px; "rule": % of time with head / small movement
 POSTURE = False      # True = curling band above the bars (millipedes)
 BIN_MIN = 10
 TOP = 0.98
@@ -53,26 +53,22 @@ def options(signal, posture, min_days):
         if o["posture"]:
             print("cockroach: no curling band (cockroaches do not curl)")
         o.update(signal="px", posture=False)
-    if o["signal"] not in ("px", "rule", "model"):
-        raise ValueError(f'signal must be "px", "rule" or "model", not {o["signal"]!r}')
+    if o["signal"] not in ("px", "rule"):
+        raise ValueError(f'signal must be "px" or "rule", not {o["signal"]!r}')
     return o
 
 
 def binned(r_, animal, o):
     """BIN_MIN-min bins of one animal in one recording, one row per lights-on. None (with a message) if too short.
-    signal "px": v = mean changed_px; "rule" / "model": v = % of the classified time with head movement, v2 = with small movement."""
+    signal "px": v = mean changed_px; "rule": v = % of the classified time with head movement, v2 = with small movement."""
     px = r_.df[f"{animal}__changed_px"]
-    sig = o["signal"]
-    if sig == "model" and (r_.species, r_.name) != ("millipede", "baseline"):
-        print(f"{animal}, {r_.title}: the model exists only for millipede baseline; drawn with the 325 px rule instead")
-        sig = "rule"
-    if sig == "px":
+    if o["signal"] == "px":
         parts = [px]
     else:
-        c = MC.saved(r_.species, r_.name, animal, sig)                      # saved by src/extraction/export.py
+        c = MC.saved(r_.species, r_.name, animal)                           # saved by src/extraction/export.py
         if c is None:
-            print(f"{animal}, {r_.title}: movement_{sig} is not in the exported file (rerun src/extraction/export.py); computed now")
-            c = MC.rule(px) if sig == "rule" else MC.model(r_, animal)
+            print(f"{animal}, {r_.title}: movement_rule is not in the exported file (rerun src/extraction/export.py); computed now")
+            c = MC.rule(px, r_.species, r_.name)
         parts = [100 * (c == k).astype(float).where(c.notna()) for k in ("head", "small")]
     s = parts[0]
     nbin = 24 * 60 // BIN_MIN
@@ -234,7 +230,7 @@ def pick(only):
 
 def actogram(number, signal=None, posture=None, only=None, double=False, save=None, min_days=None):
     """One animal (number in its name, e.g. 1 = iule_1), one figure per recording.
-    signal: "px" (mean changed_px), "rule" or "model" (% head / small movement); posture=True: curl band above (millipedes).
+    signal: "px" (mean changed_px) or "rule" (% head / small movement); posture=True: curl band above (millipedes).
     None = the module setting (SIGNAL, POSTURE, MIN_DAYS). only: e.g. "baseline" or ["baseline", "threshold"]; min_days: shortest recording drawn.
     save=True: one SVG per recording in figures/."""
     o = options(signal, posture, min_days)

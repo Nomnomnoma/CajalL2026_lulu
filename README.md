@@ -21,11 +21,11 @@ were removed; they are kept in git under the tag `pre-cleanup` (`git show pre-cl
 - **`src/extraction/`**: from videos to the activity files. `annotate.py` (polygons, saved to `analysis/rois.json`),
   `measure.py` (pixel change per animal over time), `export.py` (one file per animal and recording in `EXPORT_DIR`,
   outside the video folders, with the movement classes `movement_rule`, for millipedes the posture `posture` /
-  `posture_prob` and, baseline only, `movement_model`), `config.py` (settings, **including `ROOT`, the folder that
+  `posture_prob`), `config.py` (settings, **including `ROOT`, the folder that
   holds all recordings**), and their helpers (`camera`, `video_io`, `lights`, `exclusions`, `states`,
-  `movement_classes`, `posture`, `head_features`, `pipeline`).
+  `movement_classes`, `posture`, `recordings`, `pipeline`).
 - **`src/plotting/`**: reads only the exported files. `results.py`, `actogram.py`, `summary.py` (interactive day /
-  night summary), `recordings.py`, `sd_stats.py`, `sd_figure.py`, `sd_first_hour.py`.
+  night summary), `sd_stats.py`, `sd_figure.py`, `sd_first_hour.py`.
 - **`calibration/`**: the code of notebook 3, and the labelled clips (videos, answer keys, labels) the current cutoffs
   were chosen from (`calibration/threshold_clips/`, `calibration/detailed_check/`; see `calibration/README.md`).
 - **`posture/`**: the code of notebook 2.

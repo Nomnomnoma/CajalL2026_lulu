@@ -11,9 +11,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extraction"))   # config, export...
-
 import config as C
 import exclusions
 from export import ANIMALS_CSV, animal_map, box_of

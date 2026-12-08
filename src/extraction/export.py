@@ -17,9 +17,8 @@ One file per animal and recording: <animal>_<recording>_<first date>_<last date>
                unknown from the curl classifier (10-s intervals, every sample gets the label of its interval), and the
                classifier's probability of that label. Empty where no interval or no pixel data.
   movement_rule   head / small / still from changed_px with the 325 px rule (src/extraction/states.py, movement_classes.rule);
-               every recording, but validated on millipede baseline / threshold only
-  movement_model  head / small / still from the linear model (movement_classes.model); millipede baseline only
-               Both: empty where there is no pixel data (or the piece was an artefact); pieces of at most 7 s.
+               every recording, but validated on millipede baseline / threshold only; per-recording cutoffs in
+               sessions.csv (min_px / head_px). Empty where there is no pixel data (or the piece was an artefact).
 read back with:  export.saved(species, recording, animal, ["posture", "movement_rule"])  (None if a column is missing)
 recordings.csv (same folder): one quality line per file. Animal names come from animals.csv.
 Raw mean_diff is not comparable between recordings: shrinking to the reference scale also reduces the noise.
@@ -101,29 +100,21 @@ def saved(species, recording, animal, columns):
     return pd.read_parquet(path, columns=["time"] + list(columns))
 
 
-def extras(species, recording):
-    """What else this recording gets: (posture intervals or None, Recording for the model or None)."""
+def posture_intervals(species, recording):
+    """The curl classifier's 10-s intervals of this recording (posture.PROJECT), or None if it has no project."""
     import posture, recordings                    # here: both import this file
-    want_post, want_model = (species, recording) in posture.PROJECT, (species, recording) == ("millipede", "baseline")
-    if not (want_post or want_model):
-        return None, None
-    r = recordings.Recording(species, recording)
-    if want_post:
-        print("posture: reading", posture.PROJECT[species, recording])
-    return (posture.load(r) if want_post else None), (r if want_model else None)
+    if (species, recording) not in posture.PROJECT:
+        return None
+    print("posture: reading", posture.PROJECT[species, recording])
+    return posture.load(recordings.Recording(species, recording))
 
 
-def movement(out, r, animal, species, recording):
-    """movement_rule (and movement_model if r is given) of one animal, aligned to out."""
+def movement(out, species, recording):
+    """movement_rule of one animal, aligned to out."""
     import movement_classes as MC
     px = out.set_index("time")["changed_px"]
-    m = pd.DataFrame({"movement_rule": pd.Categorical(MC.rule(px, species, recording).values, categories=MOVE)}, index=out.index)
-    if r is not None:
-        c = MC.model(r, animal)
-        if not c.index.equals(pd.DatetimeIndex(out["time"])):
-            raise ValueError(f"{animal}: the model's samples are not those of the export")
-        m["movement_model"] = pd.Categorical(c.values, categories=MOVE)
-    return m
+    return pd.DataFrame({"movement_rule": pd.Categorical(MC.rule(px, species, recording).values, categories=MOVE)},
+                        index=out.index)
 
 
 def per_sample(p, times, has_px):
@@ -163,7 +154,7 @@ def export(species, recording, view="top"):
     tc = time_columns(pd.DatetimeIndex(df["time"])).reset_index(drop=True)
     floor = sorted({s.get("floor_width") for ss in rois.values() for s in ss}, key=str)
     t0, t1 = df["time"].iloc[0], df["time"].iloc[-1]
-    post, r = extras(species, recording) if view == C.main_view(species, recording) else (None, None)   # cajal: bottom
+    post = posture_intervals(species, recording) if view == C.main_view(species, recording) else None   # cajal: bottom
     out_dir = C.EXPORT_DIR if view == "top" else C.EXPORT_DIR / view
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -172,7 +163,7 @@ def export(species, recording, view="top"):
                          .set_axis(["changed_px", "mean_diff"], axis=1)], axis=1)
         if post is not None:
             out = pd.concat([out, per_sample(post[post["animal"] == animal], out["time"], out["changed_px"].notna())], axis=1)
-        out = pd.concat([out, movement(out, r, animal, species, recording)], axis=1)
+        out = pd.concat([out, movement(out, species, recording)], axis=1)
         path = out_dir / f"{animal}_{recording}{tag}_{t0:%Y-%m-%d}_{t1:%Y-%m-%d}.parquet"
         out.to_parquet(path, index=False)
         rows.append(dict(file=path.name, species=species, recording=recording, animal=animal, roi=roi, start=t0, end=t1,
@@ -186,14 +177,13 @@ def export(species, recording, view="top"):
     new = pd.DataFrame(rows)
     if rec.exists():
         # all earlier rows of this recording go: a longer re-export has another end date in its file name, and the
-        # old file must not be read as a second recording of the same animals (moved to _replaced/)
+        # old file must not be read as a second recording of the same animals (it is deleted; no old versions kept)
         old = pd.read_csv(rec, dtype={"floor_width": str, "measured_width": str})
         same = (old["species"] == species) & (old["recording"] == recording)
         for f in set(old.loc[same, "file"]) - set(new["file"]):
             if (out_dir / f).exists():
-                (out_dir / "_replaced").mkdir(exist_ok=True)
-                (out_dir / f).replace(out_dir / "_replaced" / f)
-                print(f"replaced: {f} -> _replaced/")
+                (out_dir / f).unlink()
+                print(f"deleted the previous export {f}")
         new = pd.concat([old[~same], new])
     new.sort_values("file").to_csv(rec, index=False)
 
