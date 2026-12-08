@@ -185,8 +185,16 @@ def export(species, recording, view="top"):
     rec = out_dir / "recordings.csv"
     new = pd.DataFrame(rows)
     if rec.exists():
+        # all earlier rows of this recording go: a longer re-export has another end date in its file name, and the
+        # old file must not be read as a second recording of the same animals (moved to _replaced/)
         old = pd.read_csv(rec, dtype={"floor_width": str, "measured_width": str})
-        new = pd.concat([old[~old["file"].isin(new["file"])], new])
+        same = (old["species"] == species) & (old["recording"] == recording)
+        for f in set(old.loc[same, "file"]) - set(new["file"]):
+            if (out_dir / f).exists():
+                (out_dir / "_replaced").mkdir(exist_ok=True)
+                (out_dir / f).replace(out_dir / "_replaced" / f)
+                print(f"replaced: {f} -> _replaced/")
+        new = pd.concat([old[~same], new])
     new.sort_values("file").to_csv(rec, index=False)
 
 

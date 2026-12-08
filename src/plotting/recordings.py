@@ -1,4 +1,4 @@
-"""Measured recordings of one species, for the notebooks. Independent of the recording chosen in config.py.
+"""Measured recordings of one species, for the notebooks (or their exported files when only those are here). Independent of the recording chosen in config.py.
 
     recs = recordings.load("millipede")                # every measured recording, as {name: Recording}
     recordings.animal_name("millipede", 1)             # "iule_1"
@@ -53,6 +53,26 @@ class Recording:
             ax.axvspan(s, e, color="0.88", lw=0, zorder=0)
 
 
+class Exported:
+    """The same as Recording for the actograms (df with <animal>__changed_px, animals, pos, title), read from the
+    exported files: for a recording whose measurements are not here (only activity_data was shared)."""
+
+    def __init__(self, species, name):
+        from export import exported
+        info = exported()
+        info = info[(info["species"] == species) & (info["recording"] == name)]
+        if info.empty:
+            raise FileNotFoundError(f"{species} {name}: neither measured here nor exported ({C.EXPORT_DIR})")
+        self.species, self.name, self.view = species, name, C.main_view(species, name)
+        self.df = pd.concat([pd.read_parquet(r.path, columns=["time", "changed_px", "mean_diff"]).set_index("time")
+                             .add_prefix(f"{r.animal}__") for r in info.itertuples()], axis=1).sort_index()
+        self.animals = sorted(info["animal"])
+        t = pd.read_csv(ANIMALS_CSV, sep=C.csv_sep(ANIMALS_CSV), encoding="utf-8-sig", dtype=str, keep_default_na=False)
+        t = t[(t["species"] == species) & (t["recording"] == name)]
+        self.pos = dict(zip(t["animal"], t["box"]))
+        self.title = f"{species} {name}" + ("" if self.view == "top" else " (bottom)")
+
+
 def animal_name(species, number):
     t = pd.read_csv(ANIMALS_CSV, sep=C.csv_sep(ANIMALS_CSV), encoding="utf-8-sig", dtype=str, keep_default_na=False)
     names = sorted(set(t.loc[t["species"] == species, "animal"]))
@@ -63,16 +83,23 @@ def animal_name(species, number):
 
 
 def load(species, only=None):
-    """All measured recordings of a species (those not measured yet are named and skipped). only: list of names."""
+    """All measured recordings of a species. A recording whose measurements are not here is read from its exported
+    files instead (Exported: enough for the actograms); with neither, it is named and skipped. only: list of names."""
     names = [r for s, r in C.FOLDERS if s == species]
     if not names or set(only or []) - set(names):
         raise ValueError(f"{species!r} / {only}: choose from {sorted(C.FOLDERS)}")
-    out = {}
+    out, from_export = {}, []
     for r in names:
         if only and r not in only:
             continue
         try:
             out[r] = Recording(species, r)
-        except FileNotFoundError as e:
-            print("skipped:", e)
+        except FileNotFoundError:
+            try:
+                out[r] = Exported(species, r)
+                from_export.append(r)
+            except FileNotFoundError as e:
+                print("skipped:", e)
+    if from_export:
+        print(f"read from the exported files (not measured here): {', '.join(from_export)}")
     return out
