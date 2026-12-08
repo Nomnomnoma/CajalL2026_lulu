@@ -48,7 +48,7 @@ ffmpeg is included through the `imageio-ffmpeg` package, so you don't need to in
 ## Data: start from the exported files
 
 The analysed data (`activity_data`, one file per animal and recording, 2 samples per second) is shared as a zip
-next to the repository, not in it: **`activity_data_2026-12-08.zip`** (269 MB), attached to the GitHub release of
+next to the repository, not in it: **`activity_data_2026-12-08.zip`** (260 MB), attached to the GitHub release of
 the same name. It contains every recording listed in `sessions.csv` (top camera; bottom camera and the cajal
 close-ups in `bottom/`) and a `README.txt` with the columns.
 
