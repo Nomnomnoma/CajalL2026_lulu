@@ -45,6 +45,20 @@ py -3.8 -m venv .venv        # or: & "C:\path\to\Python38\python.exe" -m venv .v
 
 ffmpeg is included through the `imageio-ffmpeg` package, so you don't need to install it separately.
 
+## Data: start from the exported files
+
+The analysed data (`activity_data`, one file per animal and recording, 2 samples per second) is shared as a zip
+next to the repository, not in it: **`activity_data_2026-12-08.zip`** (269 MB), attached to the GitHub release of
+the same name. It contains every recording listed in `sessions.csv` (top camera; bottom camera and the cajal
+close-ups in `bottom/`) and a `README.txt` with the columns.
+
+1. Unzip it into any folder, so that you have `<that folder>/activity_data/`.
+2. Set `ROOT` to that folder in the first cell of `04_results.ipynb` / `05_sd_stats.ipynb`.
+3. Run them. Without the videos, the actograms are drawn from the exported files too.
+
+The videos are needed only to measure again (`01_pipeline.ipynb`). After a new export, make a new dated zip, and
+keep the old ones so earlier results can be reproduced.
+
 ## Run
 
 From `01_pipeline.ipynb`, or from a terminal (the recording chosen in `src/extraction/config.py`, or `--rec <species> <recording>`;

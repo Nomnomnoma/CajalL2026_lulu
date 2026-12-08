@@ -175,6 +175,7 @@ def plot(b, m, species="cockroach", save=True):
                labelspacing=0.8)
     if save:
         out = CFG.SESSIONS_CSV.parent / "figures" / f"sd4h_vs_baseline_{species}_bins{BIN_H}h"
+        out.parent.mkdir(exist_ok=True)
         fig.savefig(out.with_suffix(".svg"), bbox_inches="tight")
         fig.savefig(out.with_suffix(".png"), dpi=200, bbox_inches="tight", facecolor="white")
     return fig

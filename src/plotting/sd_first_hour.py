@@ -91,6 +91,7 @@ def figure(species="cockroach"):
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper right", bbox_to_anchor=(0.905, 0.945), ncol=3, frameon=False, fontsize=9.5)
     out = C.SESSIONS_CSV.parent / "figures" / f"sd4h_first_hour_{species}"
+    out.parent.mkdir(exist_ok=True)
     fig.savefig(out.with_suffix(".svg"), bbox_inches="tight")
     fig.savefig(out.with_suffix(".png"), dpi=200, bbox_inches="tight", facecolor="white")
     print(f"saved {out}.svg / .png")
